@@ -275,7 +275,7 @@ public class FichaMascotaController implements Initializable {
         aceptar.setTooltip(new Tooltip("Registrar la visita"));
         cancelar.setTooltip(new Tooltip("Cerrar sin registrar"));
         aceptar.addEventFilter(ActionEvent.ACTION, pulsacion -> {
-            Boolean datosValidos = validarVisita();
+            boolean datosValidos = validarVisita();
             if (!datosValidos) {
                 pulsacion.consume();
             }
@@ -320,9 +320,9 @@ public class FichaMascotaController implements Initializable {
      *
      * @return {@code true} si los datos son válidos.
      */
-    private Boolean validarVisita() {
-        Boolean camposVacios = hayCamposVaciosVisita();
-        Boolean importeValido = esImporteValido();
+    private boolean validarVisita() {
+        boolean camposVacios = hayCamposVaciosVisita();
+        boolean importeValido = esImporteValido();
         if (camposVacios) {
             mostrarAviso("Rellene la fecha, el motivo y el importe.");
         } else if (!importeValido) {
@@ -336,7 +336,7 @@ public class FichaMascotaController implements Initializable {
      *
      * @return {@code true} si hay algún campo vacío.
      */
-    private Boolean hayCamposVaciosVisita() {
+    private boolean hayCamposVaciosVisita() {
         return Optional.ofNullable(selectorFechaVisita.getValue()).isEmpty()
                 || Optional.ofNullable(comboMotivo.getValue()).isEmpty()
                 || campoImporte.getText().isBlank();
@@ -347,7 +347,7 @@ public class FichaMascotaController implements Initializable {
      *
      * @return {@code true} si el importe es válido.
      */
-    private Boolean esImporteValido() {
+    private boolean esImporteValido() {
         return leerTextoImporte().matches("\\d+(\\.\\d{1,2})?");
     }
 
@@ -392,7 +392,7 @@ public class FichaMascotaController implements Initializable {
      * @param importe importe a formatear.
      * @return importe con el símbolo del euro.
      */
-    private String formatearEuros(Double importe) {
+    private String formatearEuros(double importe) {
         return String.format("%.2f €", importe);
     }
 }

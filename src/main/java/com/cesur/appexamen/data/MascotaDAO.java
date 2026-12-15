@@ -25,14 +25,14 @@ public interface MascotaDAO extends DAO<Mascota> {
      * @param especie especie a contar.
      * @return número de mascotas de esa especie.
      */
-    Long contarPorEspecie(String especie);
+    long contarPorEspecie(String especie);
 
     /**
      * Calcula el total facturado por la clínica sumando las visitas de todas las mascotas.
      *
      * @return total facturado en euros.
      */
-    Double calcularTotalFacturado();
+    double calcularTotalFacturado();
 
     /**
      * Registra una nueva visita en el historial de la mascota, asignándole un identificador.

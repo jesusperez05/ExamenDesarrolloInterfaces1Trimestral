@@ -73,7 +73,7 @@ public class Mascota {
      *
      * @return total facturado en euros.
      */
-    public Double calcularTotalFacturado() {
+    public double calcularTotalFacturado() {
         return visitas.stream().mapToDouble(Visita::getImporte).sum();
     }
 }

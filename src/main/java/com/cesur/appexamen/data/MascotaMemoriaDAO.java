@@ -52,7 +52,7 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      *
      * @return identificador para una nueva mascota.
      */
-    private Long calcularSiguienteId() {
+    private long calcularSiguienteId() {
         return mascotas.stream()
                 .mapToLong(Mascota::getId)
                 .max()
@@ -92,7 +92,7 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      * @return número de mascotas de esa especie.
      */
     @Override
-    public Long contarPorEspecie(String especie) {
+    public long contarPorEspecie(String especie) {
         return mascotas.stream()
                 .filter(mascota -> mascota.getEspecie().equals(especie))
                 .count();
@@ -104,7 +104,7 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      * @return total facturado en euros.
      */
     @Override
-    public Double calcularTotalFacturado() {
+    public double calcularTotalFacturado() {
         return mascotas.stream()
                 .mapToDouble(Mascota::calcularTotalFacturado)
                 .sum();
@@ -127,7 +127,7 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      *
      * @return identificador para una nueva visita.
      */
-    private Long calcularSiguienteIdVisita() {
+    private long calcularSiguienteIdVisita() {
         return mascotas.stream()
                 .flatMap(mascota -> mascota.getVisitas().stream())
                 .mapToLong(Visita::getId)
@@ -179,7 +179,7 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      * @param importe importe en euros.
      * @return visita creada.
      */
-    private Visita crearVisita(Long id, LocalDate fecha, String motivo, Double importe) {
+    private Visita crearVisita(long id, LocalDate fecha, String motivo, double importe) {
         return Visita.builder().id(id).fecha(crearFecha(fecha)).motivo(motivo).importe(importe).build();
     }
 

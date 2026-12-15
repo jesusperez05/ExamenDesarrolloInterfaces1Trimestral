@@ -157,7 +157,7 @@ public class MainController implements Initializable {
      */
     @FXML
     private void abrirFichaMascota(MouseEvent evento) {
-        Boolean esDobleClic = evento.getClickCount() == 2;
+        boolean esDobleClic = evento.getClickCount() == 2;
         if (esDobleClic) {
             Optional.ofNullable(tablaMascotas.getSelectionModel().getSelectedItem())
                     .ifPresent(mascota -> {

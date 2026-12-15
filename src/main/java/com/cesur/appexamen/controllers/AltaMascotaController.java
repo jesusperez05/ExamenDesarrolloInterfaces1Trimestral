@@ -85,8 +85,8 @@ public class AltaMascotaController implements Initializable {
      */
     @FXML
     private void guardarMascota(ActionEvent evento) {
-        Boolean camposVacios = hayCamposVacios();
-        Boolean telefonoValido = esTelefonoValido();
+        boolean camposVacios = hayCamposVacios();
+        boolean telefonoValido = esTelefonoValido();
         if (camposVacios) {
             mostrarAviso("Rellene todos los campos del formulario.");
         } else if (!telefonoValido) {
@@ -112,7 +112,7 @@ public class AltaMascotaController implements Initializable {
      *
      * @return {@code true} si hay algún campo vacío.
      */
-    private Boolean hayCamposVacios() {
+    private boolean hayCamposVacios() {
         return campoNombre.getText().isBlank()
                 || Optional.ofNullable(comboEspecie.getValue()).isEmpty()
                 || Optional.ofNullable(selectorFechaNacimiento.getValue()).isEmpty()
@@ -125,7 +125,7 @@ public class AltaMascotaController implements Initializable {
      *
      * @return {@code true} si el teléfono es válido.
      */
-    private Boolean esTelefonoValido() {
+    private boolean esTelefonoValido() {
         return campoTelefono.getText().trim().matches("\\d{1,9}");
     }
 
