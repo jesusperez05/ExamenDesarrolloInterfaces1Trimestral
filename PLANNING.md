@@ -154,7 +154,7 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | crearDialogoVisita(ButtonType) | Privado: construye el `Dialog<ButtonType>` "Añadir visita"; Aceptar no cierra si los datos no son válidos |
 | validarVisita() | Privado: campos obligatorios e importe numérico (admite coma), avisa con Alert |
 | crearVisita() | Privado: construye la Visita (LocalDate → Date) |
-| actualizarResumen(Mascota) | Privado: refresca nº visitas, facturado y coste total |
+| actualizarTotales(Mascota) | Privado: muestra nº de visitas y coste total con setText; se llama al abrir la ficha y tras registrar una visita |
 
 ## Navegación
 
@@ -174,7 +174,8 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | 5 | `H5 Alta de mascota` |
 | 6 | `H6 Ficha de mascota` |
 | 7 | `H7 Registrar visita` |
-| 8..N | Uno por historia de usuario |
+| 8 | `H8 Ver totales` |
+| 9..N | Uno por historia de usuario |
 | — | `style: aplicar manual de estilo` (cuando se reciba) |
 | — | `docs: README` |
 

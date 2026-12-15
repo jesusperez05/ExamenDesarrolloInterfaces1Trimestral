@@ -167,6 +167,16 @@ public class FichaMascotaController implements Initializable {
     }
 
     /**
+     * Muestra el número de visitas y el coste total de las visitas de la mascota.
+     *
+     * @param mascota mascota cuyos totales se muestran.
+     */
+    private void actualizarTotales(Mascota mascota) {
+        etiquetaNumeroVisitas.setText("Visitas: " + mascota.getVisitas().size());
+        etiquetaCosteTotal.setText("Coste total: " + formatearEuros(mascota.calcularTotalFacturado()));
+    }
+
+    /**
      * Abre el diálogo "Añadir visita" y, si se acepta, registra la visita
      * y la muestra al momento en el historial. Si se cancela, no hace nada.
      *
@@ -231,8 +241,7 @@ public class FichaMascotaController implements Initializable {
         etiquetaTelefono.setText(String.valueOf(mascota.getTelefonoDueno()));
         etiquetaFacturado.setText(formatearEuros(mascota.calcularTotalFacturado()));
         listaVisitas.setAll(mascota.getVisitas());
-        etiquetaNumeroVisitas.setText("Visitas: " + mascota.getVisitas().size());
-        etiquetaCosteTotal.setText("Coste total: " + formatearEuros(mascota.calcularTotalFacturado()));
+        actualizarTotales(mascota);
     }
 
     /**
