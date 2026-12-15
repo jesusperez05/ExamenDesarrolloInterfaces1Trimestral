@@ -33,9 +33,9 @@
                   <Tooltip text="Nombre de la mascota (obligatorio)"/>
                </tooltip>
             </TextField>
-            <ComboBox fx:id="comboEspecie" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250.0">
+            <ComboBox fx:id="comboEspecie" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250.0">
                <tooltip>
-                  <Tooltip text="Especie de la mascota (obligatorio)"/>
+                  <Tooltip text="Especie de la mascota (obligatorio); se puede escribir una nueva"/>
                </tooltip>
             </ComboBox>
             <DatePicker fx:id="selectorFechaNacimiento" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250.0">

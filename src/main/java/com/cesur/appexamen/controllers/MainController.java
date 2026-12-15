@@ -12,20 +12,21 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
-import java.util.stream.Collectors;
 
 /**
  * Controlador de la vista principal con el listado de mascotas.
@@ -78,7 +79,7 @@ public class MainController implements Initializable {
     private TableColumn<Mascota, String> columnaDueno;
 
     /**
-     * Botón que abre el panel para filtrar por especie.
+     * Botón que abre la ventana "Elija especie".
      */
     @FXML
     private Button btnFiltrar;
@@ -88,30 +89,6 @@ public class MainController implements Initializable {
      */
     @FXML
     private Button btnQuitarFiltro;
-
-    /**
-     * Panel "Elija especie" que se muestra al pulsar Filtrar.
-     */
-    @FXML
-    private VBox panelFiltro;
-
-    /**
-     * Desplegable con las especies del panel de filtro.
-     */
-    @FXML
-    private ComboBox<String> cmbEspecieFiltro;
-
-    /**
-     * Botón que aplica el filtro elegido.
-     */
-    @FXML
-    private Button btnAceptarFiltro;
-
-    /**
-     * Botón que cierra el panel de filtro sin filtrar.
-     */
-    @FXML
-    private Button btnCancelarFiltro;
 
     /**
      * Botón que abre el alta de mascota.
@@ -157,44 +134,51 @@ public class MainController implements Initializable {
     public void initialize(URL url, ResourceBundle bundle) {
         configurarColumnas();
         tablaMascotas.setItems(listaMascotas);
-        cmbEspecieFiltro.getItems().setAll(Mascota.ESPECIES);
         campoBusqueda.textProperty().addListener((observable, textoAnterior, textoNuevo) -> actualizarListado());
         actualizarListado();
         actualizarResumen();
     }
 
     /**
-     * Muestra el panel "Elija especie" con la primera especie seleccionada.
+     * Muestra la ventana "Elija especie" con un desplegable en el que también se puede escribir.
+     * Al aceptar filtra el listado por esa especie y muestra el botón Quitar filtro.
+     * Si se cancela, el listado no cambia.
      *
      * @param evento evento generado al pulsar el botón Filtrar.
      */
     @FXML
-    private void abrirFiltro(ActionEvent evento) {
-        cmbEspecieFiltro.getSelectionModel().selectFirst();
-        mostrarPanelFiltro(true);
+    private void filtrarPorEspecie(ActionEvent evento) {
+        ComboBox<String> comboEspecie = new ComboBox<>();
+        comboEspecie.setEditable(true);
+        comboEspecie.getItems().setAll(Mascota.ESPECIES);
+        comboEspecie.getSelectionModel().selectFirst();
+        ButtonType botonAceptar = new ButtonType("_Aceptar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType botonCancelar = new ButtonType("_Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Filtrar");
+        dialogo.setHeaderText("Elija especie");
+        dialogo.getDialogPane().setContent(comboEspecie);
+        dialogo.getDialogPane().getButtonTypes().setAll(botonAceptar, botonCancelar);
+        ((Button) dialogo.getDialogPane().lookupButton(botonAceptar)).setTooltip(new Tooltip("Filtrar por la especie elegida"));
+        ((Button) dialogo.getDialogPane().lookupButton(botonCancelar)).setTooltip(new Tooltip("Cerrar sin filtrar"));
+        dialogo.showAndWait()
+                .filter(respuesta -> respuesta == botonAceptar)
+                .ifPresent(respuesta -> aplicarFiltro(comboEspecie.getEditor().getText().trim()));
     }
 
     /**
-     * Filtra el listado por la especie elegida, cierra el panel y muestra el botón Quitar filtro.
+     * Filtra el listado por la especie indicada y muestra el botón Quitar filtro.
+     * Si la especie está vacía, no hace nada.
      *
-     * @param evento evento generado al pulsar el botón Aceptar del panel de filtro.
+     * @param especie especie elegida o escrita.
      */
-    @FXML
-    private void aplicarFiltro(ActionEvent evento) {
-        especieFiltrada = cmbEspecieFiltro.getValue();
-        btnQuitarFiltro.setVisible(true);
-        mostrarPanelFiltro(false);
-        actualizarListado();
-    }
-
-    /**
-     * Cierra el panel de filtro sin cambiar el listado.
-     *
-     * @param evento evento generado al pulsar el botón Cancelar del panel de filtro.
-     */
-    @FXML
-    private void cancelarFiltro(ActionEvent evento) {
-        mostrarPanelFiltro(false);
+    private void aplicarFiltro(String especie) {
+        boolean hayEspecie = !especie.isEmpty();
+        if (hayEspecie) {
+            especieFiltrada = especie;
+            btnQuitarFiltro.setVisible(true);
+            actualizarListado();
+        }
     }
 
     /**
@@ -207,16 +191,6 @@ public class MainController implements Initializable {
         especieFiltrada = "";
         btnQuitarFiltro.setVisible(false);
         actualizarListado();
-    }
-
-    /**
-     * Muestra u oculta el panel de filtro.
-     *
-     * @param visible {@code true} para mostrarlo.
-     */
-    private void mostrarPanelFiltro(boolean visible) {
-        panelFiltro.setVisible(visible);
-        panelFiltro.setManaged(visible);
     }
 
     /**
@@ -307,10 +281,11 @@ public class MainController implements Initializable {
      * Muestra cuántas mascotas hay de cada especie y el total facturado por la clínica.
      */
     private void actualizarResumen() {
-        String resumenEspecies = Mascota.ESPECIES.stream()
-                .map(especie -> especie + ": " + mascotaDAO.contarPorEspecie(especie))
-                .collect(Collectors.joining("    "));
-        etiquetaResumenEspecies.setText(resumenEspecies);
+        String resumenEspecies = "";
+        for (String especie : Mascota.ESPECIES) {
+            resumenEspecies = resumenEspecies + especie + ": " + mascotaDAO.contarPorEspecie(especie) + "    ";
+        }
+        etiquetaResumenEspecies.setText(resumenEspecies.trim());
         etiquetaTotalFacturado.setText(String.format("Total facturado: %.2f €", mascotaDAO.calcularTotalFacturado()));
     }
 

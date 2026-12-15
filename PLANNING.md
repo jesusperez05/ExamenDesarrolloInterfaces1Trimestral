@@ -109,10 +109,9 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | Método | Propósito |
 |---|---|
 | initialize | Configura las columnas y carga la tabla |
-| filtrarPorEspecie(ActionEvent) | `ChoiceDialog<String>` "Elija especie" con Aceptar/Cancelar. Cancelar no hace nada |
-| quitarFiltro(ActionEvent) | Quita el filtro de especie |
+| filtrarPorEspecie(ActionEvent) | btnFiltrar: `Dialog` "Elija especie" con desplegable editable; al aceptar filtra y muestra btnQuitarFiltro |
+| quitarFiltro(ActionEvent) | btnQuitarFiltro (sólo visible con filtro): quita el filtro y se oculta |
 | actualizarListado() | Privado: recarga la tabla con el texto de búsqueda y la especie filtrada (listener del campo) |
-| crearDialogoEspecie() | Privado: construye el `ChoiceDialog<String>` |
 | abrirAltaMascota(ActionEvent) | Navega a altamascota-view |
 | eliminarMascota(ActionEvent) | Si hay selección, `Alert` ERROR "¿Estás seguro de eliminar esta mascota?" con botones Sí/No; si no, `Alert` WARNING |
 | confirmarEliminacion(Mascota) | Privado: pide confirmación y elimina |
@@ -148,10 +147,9 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | Método | Propósito |
 |---|---|
 | initialize | Recupera la mascota de AppContext y muestra datos e historial |
-| registrarVisita(ActionEvent) | `Dialog<Visita>` "Añadir visita" (Fecha, Motivo, Importe €) con Aceptar/Cancelar; añade la visita y actualiza |
+| registrarVisita(ActionEvent) | btnRegistrarVisita: `Dialog` "Añadir visita" (Fecha, Motivo editable, Importe €); Aceptar no cierra si los datos no son válidos |
 | volverAlListado(ActionEvent) | Vuelve a main-view |
 | mostrarDatosMascota(Mascota) | Privado: rellena etiquetas y tabla |
-| crearDialogoVisita(ButtonType) | Privado: construye el `Dialog<ButtonType>` "Añadir visita"; Aceptar no cierra si los datos no son válidos |
 | validarVisita() | Privado: campos obligatorios e importe numérico (admite coma), avisa con Alert |
 | crearVisita() | Privado: construye la Visita (LocalDate → Date) |
 | actualizarTotales(Mascota) | Privado: muestra nº de visitas y coste total con setText; se llama al abrir la ficha y tras registrar una visita |
@@ -187,3 +185,12 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 - Se ajustarán con las historias: `ultimaVisita`, Facturado/Coste Total, contenido de los menús, Buscar y Motivo.
 - H5: todos los campos del alta son obligatorios (evita nulos); el teléfono se valida al pulsar Aceptar.
 - H7: Motivo es un ComboBox con la constante `Visita.MOTIVOS`; el diálogo se construye en código (no es una vista FXML).
+
+## Correcciones
+
+- Wrappers sólo en atributos; locales, parámetros y retornos con primitivos.
+- Datos de ejemplo con `new Mascota(...)`/`new Visita(...)`; ids con contadores; sumas y búsquedas con bucles `for`.
+- Botones de las vistas en el FXML con `fx:id="btnXxx"` y su atributo `@FXML`. Filtrar y Añadir visita son `Dialog` (ventanas emergentes) con desplegable editable. Eliminar usa `Alert` con `ButtonType.YES`/`ButtonType.NO`.
+- Desplegables editables (especie en alta y filtro, motivo en visita).
+- Ficha: `GridPane` con dos columnas al 50 % (Datos / Historial visitas), sin `SplitPane`.
+- Resumen de especies y total facturado en la barra inferior de main-view, encima de "Jesús Pérez".

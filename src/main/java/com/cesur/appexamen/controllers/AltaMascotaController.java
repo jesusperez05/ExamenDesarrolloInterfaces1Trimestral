@@ -127,7 +127,7 @@ public class AltaMascotaController implements Initializable {
      */
     private boolean hayCamposVacios() {
         return campoNombre.getText().isBlank()
-                || Optional.ofNullable(comboEspecie.getValue()).isEmpty()
+                || comboEspecie.getEditor().getText().isBlank()
                 || Optional.ofNullable(selectorFechaNacimiento.getValue()).isEmpty()
                 || campoDueno.getText().isBlank()
                 || campoTelefono.getText().isBlank();
@@ -150,7 +150,7 @@ public class AltaMascotaController implements Initializable {
     private Mascota crearMascota() {
         Date fechaNacimiento = Date.from(selectorFechaNacimiento.getValue()
                 .atStartOfDay(ZoneId.systemDefault()).toInstant());
-        return new Mascota(campoNombre.getText().trim(), comboEspecie.getValue(), fechaNacimiento,
+        return new Mascota(campoNombre.getText().trim(), comboEspecie.getEditor().getText().trim(), fechaNacimiento,
                 campoDueno.getText().trim(), Integer.valueOf(campoTelefono.getText().trim()));
     }
 
