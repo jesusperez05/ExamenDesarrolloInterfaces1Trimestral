@@ -194,3 +194,10 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 - Desplegables editables (especie en alta y filtro, motivo en visita).
 - Ficha: `GridPane` con dos columnas al 50 % (Datos / Historial visitas), sin `SplitPane`.
 - Resumen de especies y total facturado en la barra inferior de main-view, encima de "Jesús Pérez".
+
+## Manual de estilo
+
+- `style.css` enlazado en cada vista con `stylesheets="@../style.css"`; colores y fuentes con `styleClass`, maquetación en el FXML.
+- Verde `#2E7D6B`: cabecera, cabeceras de tabla, botones principales (`.button`). Naranja `#F28C28`: botones destacados (`.boton-destacado`: Añadir, Registrar visita), fila seleccionada y foco. Gris (`.boton-secundario`): Cancelar, Volver, Quitar filtro. Fondo `#F5F5F5`, texto `#333333`.
+- Tipografía: `.titulo` 22pt negrita, `.subtitulo` 16pt, texto general 14pt (`.root`).
+- Logo `imagenes/logo.png` (huella "Clínica Huella"): cabecera de todas las vistas (64 px) e icono del escenario. Los diálogos y alertas usan `SceneNavigator.prepararVentanaEmergente(...)` para heredar icono y estilos.

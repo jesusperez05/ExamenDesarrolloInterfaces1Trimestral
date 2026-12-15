@@ -162,6 +162,7 @@ public class AltaMascotaController implements Initializable {
     private void mostrarAviso(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.WARNING, mensaje);
         alerta.setTitle("Alta de mascota");
+        SceneNavigator.prepararVentanaEmergente(alerta);
         alerta.setHeaderText("Datos no válidos");
         alerta.showAndWait();
     }

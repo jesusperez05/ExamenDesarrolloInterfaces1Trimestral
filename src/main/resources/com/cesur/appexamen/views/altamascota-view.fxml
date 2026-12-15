@@ -7,25 +7,35 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../style.css"
             fx:controller="com.cesur.appexamen.controllers.AltaMascotaController"
-            prefWidth="700.0" prefHeight="500.0">
+            prefWidth="760.0" prefHeight="640.0">
+   <top>
+      <HBox styleClass="cabecera" alignment="CENTER_LEFT" spacing="15.0">
+         <padding>
+            <Insets top="10.0" right="20.0" bottom="10.0" left="20.0"/>
+         </padding>
+         <ImageView fitWidth="64.0" fitHeight="64.0" preserveRatio="true">
+            <Image url="@../imagenes/logo.png"/>
+         </ImageView>
+         <Label text="Clínica Huella" styleClass="titulo"/>
+      </HBox>
+   </top>
    <center>
       <VBox alignment="CENTER" spacing="20.0">
          <padding>
             <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
          </padding>
-         <Label text="Introduzca los datos">
-            <font>
-               <Font name="System Bold" size="20.0"/>
-            </font>
+         <Label text="Introduzca los datos" styleClass="subtitulo">
          </Label>
          <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
             <TextField fx:id="campoNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250.0">
@@ -65,7 +75,7 @@
                   <Tooltip text="Guardar la mascota y volver al listado"/>
                </tooltip>
             </Button>
-            <Button fx:id="btnCancelar" text="_Cancelar" mnemonicParsing="true" cancelButton="true" onAction="#cancelarAlta">
+            <Button fx:id="btnCancelar" styleClass="boton-secundario" text="_Cancelar" mnemonicParsing="true" cancelButton="true" onAction="#cancelarAlta">
                <tooltip>
                   <Tooltip text="Volver al listado sin guardar"/>
                </tooltip>
@@ -78,7 +88,7 @@
          <padding>
             <Insets top="8.0" bottom="8.0"/>
          </padding>
-         <Text text="Jesús Pérez"/>
+         <Text text="Jesús Pérez" styleClass="autor"/>
       </HBox>
    </bottom>
 </BorderPane>

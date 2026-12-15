@@ -7,20 +7,34 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../style.css"
             fx:controller="com.cesur.appexamen.controllers.MainController"
-            prefWidth="700.0" prefHeight="500.0">
+            prefWidth="850.0" prefHeight="680.0">
+   <top>
+      <HBox styleClass="cabecera" alignment="CENTER_LEFT" spacing="15.0">
+         <padding>
+            <Insets top="10.0" right="20.0" bottom="10.0" left="20.0"/>
+         </padding>
+         <ImageView fitWidth="64.0" fitHeight="64.0" preserveRatio="true">
+            <Image url="@../imagenes/logo.png"/>
+         </ImageView>
+         <Label text="Clínica Huella" styleClass="titulo"/>
+      </HBox>
+   </top>
    <center>
       <VBox alignment="CENTER" spacing="10.0">
          <padding>
             <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
          </padding>
-         <HBox alignment="CENTER_RIGHT" spacing="10.0" maxWidth="560.0">
+         <HBox alignment="CENTER_RIGHT" spacing="10.0" maxWidth="720.0">
             <Label text="_Buscar" mnemonicParsing="true" labelFor="$campoBusqueda"/>
             <TextField fx:id="campoBusqueda" promptText="Nombre de la mascota">
                <tooltip>
@@ -32,13 +46,13 @@
                   <Tooltip text="Filtrar el listado por especie"/>
                </tooltip>
             </Button>
-            <Button fx:id="btnQuitarFiltro" text="_Quitar filtro" mnemonicParsing="true" visible="false" onAction="#quitarFiltro">
+            <Button fx:id="btnQuitarFiltro" styleClass="boton-secundario" text="_Quitar filtro" mnemonicParsing="true" visible="false" onAction="#quitarFiltro">
                <tooltip>
                   <Tooltip text="Mostrar todas las especies"/>
                </tooltip>
             </Button>
          </HBox>
-         <TableView fx:id="tablaMascotas" prefHeight="250.0" maxWidth="560.0" onMouseClicked="#abrirFichaMascota">
+         <TableView fx:id="tablaMascotas" prefHeight="250.0" maxWidth="720.0" onMouseClicked="#abrirFichaMascota">
             <tooltip>
                <Tooltip text="Doble clic en una mascota para abrir su ficha"/>
             </tooltip>
@@ -52,7 +66,7 @@
             </columnResizePolicy>
          </TableView>
          <HBox alignment="CENTER" spacing="10.0">
-            <Button fx:id="btnAnadir" text="_Añadir" mnemonicParsing="true" onAction="#abrirAltaMascota">
+            <Button fx:id="btnAnadir" styleClass="boton-destacado" text="_Añadir" mnemonicParsing="true" onAction="#abrirAltaMascota">
                <tooltip>
                   <Tooltip text="Dar de alta una nueva mascota"/>
                </tooltip>
@@ -70,9 +84,9 @@
          <padding>
             <Insets top="8.0" bottom="8.0"/>
          </padding>
-         <Label fx:id="etiquetaResumenEspecies"/>
-         <Label fx:id="etiquetaTotalFacturado"/>
-         <Text text="Jesús Pérez"/>
+         <Label fx:id="etiquetaResumenEspecies" styleClass="texto"/>
+         <Label fx:id="etiquetaTotalFacturado" styleClass="subtitulo"/>
+         <Text text="Jesús Pérez" styleClass="autor"/>
       </VBox>
    </bottom>
 </BorderPane>

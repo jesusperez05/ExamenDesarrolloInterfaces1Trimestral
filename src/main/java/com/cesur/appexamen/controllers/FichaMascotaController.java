@@ -223,6 +223,7 @@ public class FichaMascotaController implements Initializable {
         ButtonType botonCancelar = new ButtonType("_Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle("Registrar visita");
+        SceneNavigator.prepararVentanaEmergente(dialogo);
         dialogo.setHeaderText("Añadir visita");
         dialogo.getDialogPane().setContent(crearFormularioVisita());
         dialogo.getDialogPane().getButtonTypes().setAll(botonAceptar, botonCancelar);
@@ -392,6 +393,7 @@ public class FichaMascotaController implements Initializable {
     private void mostrarAviso(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.WARNING, mensaje);
         alerta.setTitle("Registrar visita");
+        SceneNavigator.prepararVentanaEmergente(alerta);
         alerta.setHeaderText("Datos no válidos");
         alerta.showAndWait();
     }

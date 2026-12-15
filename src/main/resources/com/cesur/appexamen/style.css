@@ -1,0 +1,99 @@
+.root {
+    -fx-font-size: 14pt;
+    -fx-background-color: #F5F5F5;
+    -fx-text-fill: #333333;
+    -fx-accent: #F28C28;
+    -fx-focus-color: #F28C28;
+    -fx-faint-focus-color: transparent;
+}
+
+.cabecera {
+    -fx-background-color: #2E7D6B;
+}
+
+.titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.subtitulo {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D6B;
+}
+
+.texto {
+    -fx-font-size: 14pt;
+    -fx-text-fill: #333333;
+}
+
+.autor {
+    -fx-font-size: 14pt;
+    -fx-fill: #757575;
+}
+
+.button {
+    -fx-background-color: #2E7D6B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14pt;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #25665A;
+}
+
+.boton-destacado {
+    -fx-background-color: #F28C28;
+}
+
+.boton-destacado:hover {
+    -fx-background-color: #D9761A;
+}
+
+.boton-secundario {
+    -fx-background-color: #9E9E9E;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #757575;
+}
+
+.table-view .column-header,
+.table-view .column-header-background,
+.table-view .filler {
+    -fx-background-color: #2E7D6B;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #F28C28;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #FFFFFF;
+}
+
+.dialog-pane {
+    -fx-background-color: #FFFFFF;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #2E7D6B;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .button-bar .button:cancel {
+    -fx-background-color: #9E9E9E;
+}

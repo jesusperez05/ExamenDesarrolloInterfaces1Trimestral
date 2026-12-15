@@ -7,6 +7,7 @@ import com.cesur.appexamen.controllers.MainController;
 import com.cesur.appexamen.data.MascotaDAO;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Dialog;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -54,6 +55,19 @@ public class SceneNavigator {
         } catch (IOException excepcion) {
             throw new IllegalStateException("No se ha podido cargar la vista " + vista, excepcion);
         }
+    }
+
+    /**
+     * Prepara una ventana emergente (diálogo o alerta) para que siga el manual de estilo:
+     * la coloca sobre la ventana principal, le pone el logo como icono y le aplica la hoja de estilos.
+     *
+     * @param dialogo ventana emergente a preparar.
+     */
+    public static void prepararVentanaEmergente(Dialog<?> dialogo) {
+        dialogo.initOwner(escenario);
+        Stage ventana = (Stage) dialogo.getDialogPane().getScene().getWindow();
+        ventana.getIcons().setAll(escenario.getIcons());
+        dialogo.getDialogPane().getStylesheets().add(App.class.getResource("style.css").toExternalForm());
     }
 
     /**

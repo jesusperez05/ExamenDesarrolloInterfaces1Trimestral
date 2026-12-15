@@ -156,6 +156,7 @@ public class MainController implements Initializable {
         ButtonType botonCancelar = new ButtonType("_Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle("Filtrar");
+        SceneNavigator.prepararVentanaEmergente(dialogo);
         dialogo.setHeaderText("Elija especie");
         dialogo.getDialogPane().setContent(comboEspecie);
         dialogo.getDialogPane().getButtonTypes().setAll(botonAceptar, botonCancelar);
@@ -241,6 +242,7 @@ public class MainController implements Initializable {
         Alert alerta = new Alert(Alert.AlertType.ERROR, "¿Estás seguro de eliminar esta mascota?",
                 ButtonType.YES, ButtonType.NO);
         alerta.setTitle("Eliminar mascota");
+        SceneNavigator.prepararVentanaEmergente(alerta);
         alerta.setHeaderText("Baja de " + mascota.getNombre());
         alerta.showAndWait()
                 .filter(respuesta -> respuesta == ButtonType.YES)
@@ -257,6 +259,7 @@ public class MainController implements Initializable {
     private void avisarSinSeleccion() {
         Alert alerta = new Alert(Alert.AlertType.WARNING, "Seleccione una mascota de la tabla.");
         alerta.setTitle("Eliminar mascota");
+        SceneNavigator.prepararVentanaEmergente(alerta);
         alerta.setHeaderText("Ninguna mascota seleccionada");
         alerta.showAndWait();
     }
