@@ -17,4 +17,19 @@ public interface MascotaDAO extends DAO<Mascota> {
      * @return lista de mascotas que cumplen ambos criterios, vacía si no hay ninguna.
      */
     List<Mascota> buscar(String texto, String especie);
+
+    /**
+     * Cuenta cuántas mascotas hay de la especie indicada.
+     *
+     * @param especie especie a contar.
+     * @return número de mascotas de esa especie.
+     */
+    Long contarPorEspecie(String especie);
+
+    /**
+     * Calcula el total facturado por la clínica sumando las visitas de todas las mascotas.
+     *
+     * @return total facturado en euros.
+     */
+    Double calcularTotalFacturado();
 }

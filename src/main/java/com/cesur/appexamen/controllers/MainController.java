@@ -8,10 +8,12 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -19,7 +21,9 @@ import javafx.scene.control.Tooltip;
 
 import java.net.URL;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 /**
  * Controlador de la vista principal con el listado de mascotas.
@@ -72,6 +76,18 @@ public class MainController implements Initializable {
     private TableColumn<Mascota, String> columnaDueno;
 
     /**
+     * Etiqueta con el número de mascotas de cada especie.
+     */
+    @FXML
+    private Label etiquetaResumenEspecies;
+
+    /**
+     * Etiqueta con el total facturado por la clínica.
+     */
+    @FXML
+    private Label etiquetaTotalFacturado;
+
+    /**
      * Crea el controlador con el acceso a datos de mascotas.
      *
      * @param mascotaDAO DAO de mascotas.
@@ -93,6 +109,7 @@ public class MainController implements Initializable {
         tablaMascotas.setItems(listaMascotas);
         campoBusqueda.textProperty().addListener((observable, textoAnterior, textoNuevo) -> actualizarListado());
         actualizarListado();
+        actualizarResumen();
     }
 
     /**
@@ -121,6 +138,50 @@ public class MainController implements Initializable {
     }
 
     /**
+     * Elimina la mascota seleccionada tras pedir confirmación.
+     * Si no hay ninguna seleccionada, avisa al usuario.
+     *
+     * @param evento evento generado al pulsar el botón Eliminar.
+     */
+    @FXML
+    private void eliminarMascota(ActionEvent evento) {
+        Optional.ofNullable(tablaMascotas.getSelectionModel().getSelectedItem())
+                .ifPresentOrElse(this::confirmarEliminacion, this::avisarSinSeleccion);
+    }
+
+    /**
+     * Pide confirmación con los botones Sí y No y, si se acepta, elimina la mascota.
+     *
+     * @param mascota mascota a eliminar.
+     */
+    private void confirmarEliminacion(Mascota mascota) {
+        ButtonType botonSi = new ButtonType("_Sí", ButtonBar.ButtonData.YES);
+        ButtonType botonNo = new ButtonType("_No", ButtonBar.ButtonData.NO);
+        Alert alerta = new Alert(Alert.AlertType.ERROR, "¿Estás seguro de eliminar esta mascota?", botonSi, botonNo);
+        alerta.setTitle("Eliminar mascota");
+        alerta.setHeaderText("Baja de " + mascota.getNombre());
+        ((Button) alerta.getDialogPane().lookupButton(botonSi)).setTooltip(new Tooltip("Eliminar la mascota"));
+        ((Button) alerta.getDialogPane().lookupButton(botonNo)).setTooltip(new Tooltip("Cancelar la eliminación"));
+        alerta.showAndWait()
+                .filter(respuesta -> respuesta == botonSi)
+                .ifPresent(respuesta -> {
+                    mascotaDAO.eliminar(mascota);
+                    actualizarListado();
+                    actualizarResumen();
+                });
+    }
+
+    /**
+     * Avisa de que hay que seleccionar una mascota antes de eliminar.
+     */
+    private void avisarSinSeleccion() {
+        Alert alerta = new Alert(Alert.AlertType.WARNING, "Seleccione una mascota de la tabla.");
+        alerta.setTitle("Eliminar mascota");
+        alerta.setHeaderText("Ninguna mascota seleccionada");
+        alerta.showAndWait();
+    }
+
+    /**
      * Indica qué dato de la mascota muestra cada columna.
      */
     private void configurarColumnas() {
@@ -134,6 +195,17 @@ public class MainController implements Initializable {
      */
     private void actualizarListado() {
         cargarMascotas(mascotaDAO.buscar(campoBusqueda.getText(), especieFiltrada));
+    }
+
+    /**
+     * Muestra cuántas mascotas hay de cada especie y el total facturado por la clínica.
+     */
+    private void actualizarResumen() {
+        String resumenEspecies = Mascota.ESPECIES.stream()
+                .map(especie -> especie + ": " + mascotaDAO.contarPorEspecie(especie))
+                .collect(Collectors.joining("    "));
+        etiquetaResumenEspecies.setText(resumenEspecies);
+        etiquetaTotalFacturado.setText(String.format("Total facturado: %.2f €", mascotaDAO.calcularTotalFacturado()));
     }
 
     /**

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -51,4 +52,19 @@ public class Mascota {
      * Teléfono del dueño de la mascota.
      */
     private Integer telefonoDueno;
+
+    /**
+     * Historial de visitas de la mascota.
+     */
+    @Builder.Default
+    private List<Visita> visitas = new ArrayList<>();
+
+    /**
+     * Calcula el total facturado sumando los importes de sus visitas.
+     *
+     * @return total facturado en euros.
+     */
+    public Double calcularTotalFacturado() {
+        return visitas.stream().mapToDouble(Visita::getImporte).sum();
+    }
 }

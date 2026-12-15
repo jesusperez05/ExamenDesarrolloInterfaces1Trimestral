@@ -15,4 +15,11 @@ public interface DAO<T> {
      * @return lista con todas las entidades, vacía si no hay ninguna.
      */
     List<T> obtenerTodos();
+
+    /**
+     * Elimina la entidad indicada.
+     *
+     * @param elemento entidad a eliminar.
+     */
+    void eliminar(T elemento);
 }

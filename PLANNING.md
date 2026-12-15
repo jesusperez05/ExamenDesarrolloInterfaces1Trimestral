@@ -81,7 +81,9 @@ Constante: `MOTIVOS = List.of("Vacunación", "Revisión", "Cirugía", "Otro")`.
 | DAO\<T\> | insertar | T elemento | void | Añade un elemento (asigna id) |
 | DAO\<T\> | eliminar | T elemento | void | Elimina un elemento |
 | MascotaDAO | buscar | String texto, String especie | List\<Mascota\> | Mascotas cuyo nombre contiene el texto y de esa especie (vacío = sin filtro) |
-| MascotaMemoriaDAO | cargarDatosEjemplo | — | void (privado) | Rellena la lista inicial |
+| MascotaDAO | contarPorEspecie | String especie | Long | Nº de mascotas de esa especie |
+| MascotaDAO | calcularTotalFacturado | — | Double | Suma facturada por toda la clínica |
+| MascotaMemoriaDAO | cargarDatosEjemplo | — | void (privado) | Rellena la lista inicial con mascotas y visitas |
 | AppContext | getInstancia | — | AppContext | Singleton |
 | AppContext | guardarMascotaSeleccionada | Mascota mascota | void | Guarda la mascota para la ficha |
 | AppContext | obtenerMascotaSeleccionada | — | Optional\<Mascota\> | Recupera la mascota seleccionada |
@@ -99,7 +101,8 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 - **center**: `VBox` con
   - `HBox` alineado a la derecha: etiqueta `_Buscar` + `campoBusqueda` (TextField, filtra al escribir), botón `_Filtrar`, botón `_Quitar filtro`.
   - `tablaMascotas`: `TableView<Mascota>` con `columnaNombre`, `columnaEspecie`, `columnaDueno` (`TableColumn<Mascota, String>`).
-  - `HBox` centrado: `botonAnadir`, `botonEliminar`.
+  - `HBox` centrado: botón `_Añadir` (pendiente), botón `_Eliminar`.
+  - `VBox` centrado con `etiquetaResumenEspecies` y `etiquetaTotalFacturado` (resumen, H4).
 - **bottom**: `etiquetaAutor` ("Jesús Pérez").
 
 | Método | Propósito |
@@ -110,10 +113,13 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | actualizarListado() | Privado: recarga la tabla con el texto de búsqueda y la especie filtrada (listener del campo) |
 | crearDialogoEspecie() | Privado: construye el `ChoiceDialog<String>` |
 | abrirAltaMascota(ActionEvent) | Navega a altamascota-view |
-| eliminarMascota(ActionEvent) | `Alert` ERROR "¿Estás seguro de eliminar esta mascota?" con botones Sí/No |
+| eliminarMascota(ActionEvent) | Si hay selección, `Alert` ERROR "¿Estás seguro de eliminar esta mascota?" con botones Sí/No; si no, `Alert` WARNING |
+| confirmarEliminacion(Mascota) | Privado: pide confirmación y elimina |
+| avisarSinSeleccion() | Privado: avisa de que no hay mascota seleccionada |
 | abrirFichaMascota(MouseEvent) | Doble clic en la fila → guarda la mascota en AppContext y navega a fichamascota-view |
 | salirAplicacion(ActionEvent) | Cierra la aplicación |
 | cargarMascotas(List\<Mascota\>) | Privado: refresca el `ObservableList` |
+| actualizarResumen() | Privado: muestra nº de mascotas por especie y total facturado |
 
 ### altamascota-view.fxml → `AltaMascotaController(MascotaDAO mascotaDAO)`
 
@@ -158,7 +164,9 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | 0 | `config: estructura base del proyecto (Java 27, Lombok, App, SceneNavigator, AppContext)` |
 | 1 | `H1 Listado de mascotas` |
 | 2 | `H2 Búsqueda` |
-| 3..N | Uno por historia de usuario |
+| 3 | `H3 Baja de mascota` |
+| 4 | `H4 Resumen` |
+| 5..N | Uno por historia de usuario |
 | — | `style: aplicar manual de estilo` (cuando se reciba) |
 | — | `docs: README` |
 
