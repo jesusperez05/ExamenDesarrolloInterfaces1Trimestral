@@ -7,6 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
@@ -56,6 +57,18 @@ public class AltaMascotaController implements Initializable {
      */
     @FXML
     private TextField campoTelefono;
+
+    /**
+     * Botón que guarda la mascota.
+     */
+    @FXML
+    private Button btnAceptar;
+
+    /**
+     * Botón que vuelve al listado sin guardar.
+     */
+    @FXML
+    private Button btnCancelar;
 
     /**
      * Crea el controlador con el acceso a datos de mascotas.

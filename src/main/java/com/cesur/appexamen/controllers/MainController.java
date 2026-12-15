@@ -12,15 +12,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.List;
@@ -79,6 +78,54 @@ public class MainController implements Initializable {
     private TableColumn<Mascota, String> columnaDueno;
 
     /**
+     * Botón que abre el panel para filtrar por especie.
+     */
+    @FXML
+    private Button btnFiltrar;
+
+    /**
+     * Botón que quita el filtro de especie; sólo se ve cuando hay un filtro aplicado.
+     */
+    @FXML
+    private Button btnQuitarFiltro;
+
+    /**
+     * Panel "Elija especie" que se muestra al pulsar Filtrar.
+     */
+    @FXML
+    private VBox panelFiltro;
+
+    /**
+     * Desplegable con las especies del panel de filtro.
+     */
+    @FXML
+    private ComboBox<String> cmbEspecieFiltro;
+
+    /**
+     * Botón que aplica el filtro elegido.
+     */
+    @FXML
+    private Button btnAceptarFiltro;
+
+    /**
+     * Botón que cierra el panel de filtro sin filtrar.
+     */
+    @FXML
+    private Button btnCancelarFiltro;
+
+    /**
+     * Botón que abre el alta de mascota.
+     */
+    @FXML
+    private Button btnAnadir;
+
+    /**
+     * Botón que elimina la mascota seleccionada.
+     */
+    @FXML
+    private Button btnEliminar;
+
+    /**
      * Etiqueta con el número de mascotas de cada especie.
      */
     @FXML
@@ -110,34 +157,66 @@ public class MainController implements Initializable {
     public void initialize(URL url, ResourceBundle bundle) {
         configurarColumnas();
         tablaMascotas.setItems(listaMascotas);
+        cmbEspecieFiltro.getItems().setAll(Mascota.ESPECIES);
         campoBusqueda.textProperty().addListener((observable, textoAnterior, textoNuevo) -> actualizarListado());
         actualizarListado();
         actualizarResumen();
     }
 
     /**
-     * Muestra un diálogo para elegir una especie y filtra el listado por ella.
-     * Si se cancela, el listado no cambia.
+     * Muestra el panel "Elija especie" con la primera especie seleccionada.
      *
      * @param evento evento generado al pulsar el botón Filtrar.
      */
     @FXML
-    private void filtrarPorEspecie(ActionEvent evento) {
-        crearDialogoEspecie().showAndWait().ifPresent(especie -> {
-            especieFiltrada = especie;
-            actualizarListado();
-        });
+    private void abrirFiltro(ActionEvent evento) {
+        cmbEspecieFiltro.getSelectionModel().selectFirst();
+        mostrarPanelFiltro(true);
     }
 
     /**
-     * Quita el filtro de especie y vuelve a mostrar todas las especies.
+     * Filtra el listado por la especie elegida, cierra el panel y muestra el botón Quitar filtro.
+     *
+     * @param evento evento generado al pulsar el botón Aceptar del panel de filtro.
+     */
+    @FXML
+    private void aplicarFiltro(ActionEvent evento) {
+        especieFiltrada = cmbEspecieFiltro.getValue();
+        btnQuitarFiltro.setVisible(true);
+        mostrarPanelFiltro(false);
+        actualizarListado();
+    }
+
+    /**
+     * Cierra el panel de filtro sin cambiar el listado.
+     *
+     * @param evento evento generado al pulsar el botón Cancelar del panel de filtro.
+     */
+    @FXML
+    private void cancelarFiltro(ActionEvent evento) {
+        mostrarPanelFiltro(false);
+    }
+
+    /**
+     * Quita el filtro de especie, oculta el botón Quitar filtro y vuelve a mostrar todas las especies.
      *
      * @param evento evento generado al pulsar el botón Quitar filtro.
      */
     @FXML
     private void quitarFiltro(ActionEvent evento) {
         especieFiltrada = "";
+        btnQuitarFiltro.setVisible(false);
         actualizarListado();
+    }
+
+    /**
+     * Muestra u oculta el panel de filtro.
+     *
+     * @param visible {@code true} para mostrarlo.
+     */
+    private void mostrarPanelFiltro(boolean visible) {
+        panelFiltro.setVisible(visible);
+        panelFiltro.setManaged(visible);
     }
 
     /**
@@ -185,15 +264,12 @@ public class MainController implements Initializable {
      * @param mascota mascota a eliminar.
      */
     private void confirmarEliminacion(Mascota mascota) {
-        ButtonType botonSi = new ButtonType("_Sí", ButtonBar.ButtonData.YES);
-        ButtonType botonNo = new ButtonType("_No", ButtonBar.ButtonData.NO);
-        Alert alerta = new Alert(Alert.AlertType.ERROR, "¿Estás seguro de eliminar esta mascota?", botonSi, botonNo);
+        Alert alerta = new Alert(Alert.AlertType.ERROR, "¿Estás seguro de eliminar esta mascota?",
+                ButtonType.YES, ButtonType.NO);
         alerta.setTitle("Eliminar mascota");
         alerta.setHeaderText("Baja de " + mascota.getNombre());
-        ((Button) alerta.getDialogPane().lookupButton(botonSi)).setTooltip(new Tooltip("Eliminar la mascota"));
-        ((Button) alerta.getDialogPane().lookupButton(botonNo)).setTooltip(new Tooltip("Cancelar la eliminación"));
         alerta.showAndWait()
-                .filter(respuesta -> respuesta == botonSi)
+                .filter(respuesta -> respuesta == ButtonType.YES)
                 .ifPresent(respuesta -> {
                     mascotaDAO.eliminar(mascota);
                     actualizarListado();
@@ -245,22 +321,5 @@ public class MainController implements Initializable {
      */
     private void cargarMascotas(List<Mascota> mascotas) {
         listaMascotas.setAll(mascotas);
-    }
-
-    /**
-     * Crea el diálogo "Elija especie" con un desplegable y los botones Aceptar y Cancelar.
-     *
-     * @return diálogo que devuelve la especie elegida al aceptar.
-     */
-    private ChoiceDialog<String> crearDialogoEspecie() {
-        ChoiceDialog<String> dialogo = new ChoiceDialog<>(Mascota.ESPECIES.getFirst(), Mascota.ESPECIES);
-        dialogo.setTitle("Filtrar");
-        dialogo.setHeaderText("Elija especie");
-        ButtonType botonAceptar = new ButtonType("_Aceptar", ButtonBar.ButtonData.OK_DONE);
-        ButtonType botonCancelar = new ButtonType("_Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
-        dialogo.getDialogPane().getButtonTypes().setAll(botonAceptar, botonCancelar);
-        ((Button) dialogo.getDialogPane().lookupButton(botonAceptar)).setTooltip(new Tooltip("Filtrar por la especie elegida"));
-        ((Button) dialogo.getDialogPane().lookupButton(botonCancelar)).setTooltip(new Tooltip("Cerrar sin filtrar"));
-        return dialogo;
     }
 }

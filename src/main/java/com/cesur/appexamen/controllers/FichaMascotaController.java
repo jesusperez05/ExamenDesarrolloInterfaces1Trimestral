@@ -14,19 +14,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Control;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Tooltip;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.text.SimpleDateFormat;
@@ -45,21 +40,6 @@ public class FichaMascotaController implements Initializable {
      * Acceso a los datos de las mascotas.
      */
     private final MascotaDAO mascotaDAO;
-
-    /**
-     * Selector de fecha del diálogo "Añadir visita".
-     */
-    private final DatePicker selectorFechaVisita = new DatePicker();
-
-    /**
-     * Desplegable de motivo del diálogo "Añadir visita".
-     */
-    private final ComboBox<String> comboMotivo = new ComboBox<>();
-
-    /**
-     * Campo de importe del diálogo "Añadir visita".
-     */
-    private final TextField campoImporte = new TextField();
 
     /**
      * Formato con el que se muestran las fechas.
@@ -144,6 +124,54 @@ public class FichaMascotaController implements Initializable {
     private Label etiquetaCosteTotal;
 
     /**
+     * Botón que muestra el panel "Añadir visita".
+     */
+    @FXML
+    private Button btnRegistrarVisita;
+
+    /**
+     * Botón que vuelve al listado.
+     */
+    @FXML
+    private Button btnVolver;
+
+    /**
+     * Panel "Añadir visita" que se muestra al pulsar Registrar visita.
+     */
+    @FXML
+    private VBox panelVisita;
+
+    /**
+     * Selector de la fecha de la visita.
+     */
+    @FXML
+    private DatePicker selectorFechaVisita;
+
+    /**
+     * Desplegable con el motivo de la visita.
+     */
+    @FXML
+    private ComboBox<String> comboMotivo;
+
+    /**
+     * Campo con el importe de la visita.
+     */
+    @FXML
+    private TextField campoImporte;
+
+    /**
+     * Botón que guarda la visita.
+     */
+    @FXML
+    private Button btnAceptarVisita;
+
+    /**
+     * Botón que cierra el panel sin guardar la visita.
+     */
+    @FXML
+    private Button btnCancelarVisita;
+
+    /**
      * Crea el controlador con el acceso a datos de mascotas.
      *
      * @param mascotaDAO DAO de mascotas.
@@ -177,22 +205,54 @@ public class FichaMascotaController implements Initializable {
     }
 
     /**
-     * Abre el diálogo "Añadir visita" y, si se acepta, registra la visita
-     * y la muestra al momento en el historial. Si se cancela, no hace nada.
+     * Limpia el formulario y muestra el panel "Añadir visita".
      *
      * @param evento evento generado al pulsar el botón Registrar visita.
      */
     @FXML
     private void registrarVisita(ActionEvent evento) {
-        obtenerMascotaSeleccionada().ifPresent(mascota -> {
-            ButtonType botonAceptar = new ButtonType("_Aceptar", ButtonBar.ButtonData.OK_DONE);
-            crearDialogoVisita(botonAceptar).showAndWait()
-                    .filter(respuesta -> respuesta == botonAceptar)
-                    .ifPresent(respuesta -> {
-                        mascotaDAO.registrarVisita(mascota, crearVisita());
-                        mostrarDatosMascota(mascota);
-                    });
-        });
+        selectorFechaVisita.setValue(LocalDate.now());
+        comboMotivo.getSelectionModel().clearSelection();
+        campoImporte.clear();
+        mostrarPanelVisita(true);
+    }
+
+    /**
+     * Si los datos son válidos, registra la visita, la muestra al momento en el historial
+     * y cierra el panel. Si no, avisa al usuario y deja el panel abierto.
+     *
+     * @param evento evento generado al pulsar el botón Aceptar del panel.
+     */
+    @FXML
+    private void aceptarVisita(ActionEvent evento) {
+        boolean datosValidos = validarVisita();
+        if (datosValidos) {
+            obtenerMascotaSeleccionada().ifPresent(mascota -> {
+                mascotaDAO.registrarVisita(mascota, crearVisita());
+                mostrarDatosMascota(mascota);
+            });
+            mostrarPanelVisita(false);
+        }
+    }
+
+    /**
+     * Cierra el panel "Añadir visita" sin registrar nada.
+     *
+     * @param evento evento generado al pulsar el botón Cancelar del panel.
+     */
+    @FXML
+    private void cancelarVisita(ActionEvent evento) {
+        mostrarPanelVisita(false);
+    }
+
+    /**
+     * Muestra u oculta el panel "Añadir visita".
+     *
+     * @param visible {@code true} para mostrarlo.
+     */
+    private void mostrarPanelVisita(boolean visible) {
+        panelVisita.setVisible(visible);
+        panelVisita.setManaged(visible);
     }
 
     /**
@@ -254,69 +314,7 @@ public class FichaMascotaController implements Initializable {
     }
 
     /**
-     * Crea el diálogo "Añadir visita" con Fecha, Motivo e Importe y los botones Aceptar y Cancelar.
-     * El botón Aceptar no cierra el diálogo si los datos no son válidos.
-     *
-     * @param botonAceptar tipo de botón que confirma la visita.
-     * @return diálogo preparado para mostrarse.
-     */
-    private Dialog<ButtonType> crearDialogoVisita(ButtonType botonAceptar) {
-        selectorFechaVisita.setValue(LocalDate.now());
-        comboMotivo.getSelectionModel().clearSelection();
-        campoImporte.clear();
-        ButtonType botonCancelar = new ButtonType("_Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
-        Dialog<ButtonType> dialogo = new Dialog<>();
-        dialogo.setTitle("Registrar visita");
-        dialogo.setHeaderText("Añadir visita");
-        dialogo.getDialogPane().setContent(crearFormularioVisita());
-        dialogo.getDialogPane().getButtonTypes().setAll(botonAceptar, botonCancelar);
-        Button aceptar = (Button) dialogo.getDialogPane().lookupButton(botonAceptar);
-        Button cancelar = (Button) dialogo.getDialogPane().lookupButton(botonCancelar);
-        aceptar.setTooltip(new Tooltip("Registrar la visita"));
-        cancelar.setTooltip(new Tooltip("Cerrar sin registrar"));
-        aceptar.addEventFilter(ActionEvent.ACTION, pulsacion -> {
-            boolean datosValidos = validarVisita();
-            if (!datosValidos) {
-                pulsacion.consume();
-            }
-        });
-        return dialogo;
-    }
-
-    /**
-     * Crea el formulario con las etiquetas y los campos Fecha, Motivo e Importe.
-     *
-     * @return rejilla con el formulario.
-     */
-    private GridPane crearFormularioVisita() {
-        selectorFechaVisita.setTooltip(new Tooltip("Fecha de la visita"));
-        comboMotivo.setTooltip(new Tooltip("Motivo de la visita"));
-        campoImporte.setTooltip(new Tooltip("Importe en euros, por ejemplo 35,50"));
-        GridPane formulario = new GridPane();
-        formulario.setHgap(10.0);
-        formulario.setVgap(10.0);
-        formulario.addRow(0, crearEtiqueta("_Fecha", selectorFechaVisita), selectorFechaVisita);
-        formulario.addRow(1, crearEtiqueta("_Motivo", comboMotivo), comboMotivo);
-        formulario.addRow(2, crearEtiqueta("_Importe (€)", campoImporte), campoImporte);
-        return formulario;
-    }
-
-    /**
-     * Crea una etiqueta con mnemónico asociada a un control.
-     *
-     * @param texto   texto de la etiqueta con el mnemónico marcado con guion bajo.
-     * @param control control al que lleva el mnemónico.
-     * @return etiqueta creada.
-     */
-    private Label crearEtiqueta(String texto, Control control) {
-        Label etiqueta = new Label(texto);
-        etiqueta.setMnemonicParsing(true);
-        etiqueta.setLabelFor(control);
-        return etiqueta;
-    }
-
-    /**
-     * Comprueba los datos del diálogo y avisa al usuario si alguno no es válido.
+     * Comprueba los datos del panel y avisa al usuario si alguno no es válido.
      *
      * @return {@code true} si los datos son válidos.
      */
@@ -332,7 +330,7 @@ public class FichaMascotaController implements Initializable {
     }
 
     /**
-     * Comprueba si queda algún campo del diálogo sin rellenar.
+     * Comprueba si queda algún campo del panel sin rellenar.
      *
      * @return {@code true} si hay algún campo vacío.
      */
@@ -361,7 +359,7 @@ public class FichaMascotaController implements Initializable {
     }
 
     /**
-     * Construye la visita con los datos del diálogo.
+     * Construye la visita con los datos del panel.
      *
      * @return visita nueva, sin identificador.
      */

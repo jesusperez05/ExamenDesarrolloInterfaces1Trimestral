@@ -2,10 +2,13 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
@@ -16,7 +19,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.cesur.appexamen.controllers.FichaMascotaController"
-            prefWidth="700.0" prefHeight="500.0">
+            prefWidth="700.0" prefHeight="650.0">
    <center>
       <VBox alignment="CENTER">
          <padding>
@@ -78,15 +81,54 @@
    <bottom>
       <VBox alignment="CENTER" spacing="10.0">
          <padding>
-            <Insets top="0.0" bottom="8.0"/>
+            <Insets bottom="8.0"/>
          </padding>
+         <VBox fx:id="panelVisita" alignment="CENTER" spacing="10.0" visible="false" managed="false">
+            <Label text="Añadir visita">
+               <font>
+                  <Font name="System Bold" size="14.0"/>
+               </font>
+            </Label>
+            <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
+               <DatePicker fx:id="selectorFechaVisita" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                  <tooltip>
+                     <Tooltip text="Fecha de la visita"/>
+                  </tooltip>
+               </DatePicker>
+               <ComboBox fx:id="comboMotivo" prefWidth="175.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <tooltip>
+                     <Tooltip text="Motivo de la visita"/>
+                  </tooltip>
+               </ComboBox>
+               <TextField fx:id="campoImporte" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                  <tooltip>
+                     <Tooltip text="Importe en euros, por ejemplo 35,50"/>
+                  </tooltip>
+               </TextField>
+               <Label text="_Fecha" mnemonicParsing="true" labelFor="$selectorFechaVisita" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+               <Label text="_Motivo" mnemonicParsing="true" labelFor="$comboMotivo" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+               <Label text="_Importe (€)" mnemonicParsing="true" labelFor="$campoImporte" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="10.0">
+               <Button fx:id="btnAceptarVisita" text="_Aceptar" mnemonicParsing="true" onAction="#aceptarVisita">
+                  <tooltip>
+                     <Tooltip text="Registrar la visita"/>
+                  </tooltip>
+               </Button>
+               <Button fx:id="btnCancelarVisita" text="_Cancelar" mnemonicParsing="true" onAction="#cancelarVisita">
+                  <tooltip>
+                     <Tooltip text="Cerrar sin registrar"/>
+                  </tooltip>
+               </Button>
+            </HBox>
+         </VBox>
          <HBox alignment="CENTER" spacing="10.0">
-            <Button text="_Registrar visita" mnemonicParsing="true" onAction="#registrarVisita">
+            <Button fx:id="btnRegistrarVisita" text="_Registrar visita" mnemonicParsing="true" onAction="#registrarVisita">
                <tooltip>
                   <Tooltip text="Añadir una visita nueva al historial"/>
                </tooltip>
             </Button>
-            <Button text="_Volver" mnemonicParsing="true" cancelButton="true" onAction="#volverAlListado">
+            <Button fx:id="btnVolver" text="_Volver" mnemonicParsing="true" cancelButton="true" onAction="#volverAlListado">
                <tooltip>
                   <Tooltip text="Volver al listado de mascotas"/>
                </tooltip>

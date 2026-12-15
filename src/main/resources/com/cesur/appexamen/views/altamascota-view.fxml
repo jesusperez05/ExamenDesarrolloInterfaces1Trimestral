@@ -60,12 +60,12 @@
             <Label text="_Teléfono" mnemonicParsing="true" labelFor="$campoTelefono" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
          </GridPane>
          <HBox alignment="CENTER" spacing="10.0">
-            <Button text="_Aceptar" mnemonicParsing="true" defaultButton="true" onAction="#guardarMascota">
+            <Button fx:id="btnAceptar" text="_Aceptar" mnemonicParsing="true" defaultButton="true" onAction="#guardarMascota">
                <tooltip>
                   <Tooltip text="Guardar la mascota y volver al listado"/>
                </tooltip>
             </Button>
-            <Button text="_Cancelar" mnemonicParsing="true" cancelButton="true" onAction="#cancelarAlta">
+            <Button fx:id="btnCancelar" text="_Cancelar" mnemonicParsing="true" cancelButton="true" onAction="#cancelarAlta">
                <tooltip>
                   <Tooltip text="Volver al listado sin guardar"/>
                </tooltip>
