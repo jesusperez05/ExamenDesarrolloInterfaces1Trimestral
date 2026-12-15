@@ -1,0 +1,71 @@
+package com.cesur.appexamen.common;
+
+import com.cesur.appexamen.App;
+import com.cesur.appexamen.controllers.MainController;
+import com.cesur.appexamen.data.DAO;
+import com.cesur.appexamen.models.Mascota;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+/**
+ * Centraliza la navegación entre las vistas FXML cambiando la escena del escenario principal.
+ */
+public class SceneNavigator {
+
+    /**
+     * Escenario principal de la aplicación.
+     */
+    private static Stage escenario;
+
+    /**
+     * Acceso a datos de mascotas que se inyecta en los controladores.
+     */
+    private static DAO<Mascota> mascotaDAO;
+
+    /**
+     * Registra el escenario principal y las dependencias de los controladores.
+     *
+     * @param escenarioPrincipal escenario principal de la aplicación.
+     * @param daoMascotas        DAO de mascotas compartido por las vistas.
+     */
+    public static void inicializar(Stage escenarioPrincipal, DAO<Mascota> daoMascotas) {
+        escenario = escenarioPrincipal;
+        mascotaDAO = daoMascotas;
+    }
+
+    /**
+     * Carga la vista indicada, crea su controlador con sus dependencias y la muestra.
+     *
+     * @param vista  nombre del fichero FXML dentro de {@code views/}.
+     * @param titulo título de la ventana.
+     * @throws IllegalStateException si la vista no se puede cargar.
+     */
+    public static void navegarA(String vista, String titulo) {
+        FXMLLoader cargador = new FXMLLoader(App.class.getResource("views/" + vista));
+        cargador.setControllerFactory(tipo -> crearControlador(vista));
+        try {
+            Scene escena = new Scene(cargador.load());
+            escenario.setTitle(titulo);
+            escenario.setScene(escena);
+        } catch (IOException excepcion) {
+            throw new IllegalStateException("No se ha podido cargar la vista " + vista, excepcion);
+        }
+    }
+
+    /**
+     * Crea el controlador correspondiente a la vista indicada.
+     *
+     * @param vista nombre del fichero FXML.
+     * @return controlador de la vista.
+     * @throws IllegalArgumentException si la vista no está registrada.
+     */
+    private static Object crearControlador(String vista) {
+        return switch (vista) {
+            case "main-view.fxml" -> new MainController(mascotaDAO);
+            default -> throw new IllegalArgumentException("Vista no soportada: " + vista);
+        };
+    }
+}

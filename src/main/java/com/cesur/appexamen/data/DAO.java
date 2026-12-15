@@ -1,0 +1,18 @@
+package com.cesur.appexamen.data;
+
+import java.util.List;
+
+/**
+ * Operaciones de acceso a datos de una entidad.
+ *
+ * @param <T> tipo de entidad que gestiona el DAO.
+ */
+public interface DAO<T> {
+
+    /**
+     * Devuelve todas las entidades almacenadas.
+     *
+     * @return lista con todas las entidades, vacía si no hay ninguna.
+     */
+    List<T> obtenerTodos();
+}

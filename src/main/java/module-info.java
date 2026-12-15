@@ -11,4 +11,6 @@ module com.cesur.appexamen {
     opens com.cesur.appexamen.controllers to javafx.fxml;
     exports com.cesur.appexamen.controllers;
     exports com.cesur.appexamen.common;
+    exports com.cesur.appexamen.data;
+    exports com.cesur.appexamen.models;
 }

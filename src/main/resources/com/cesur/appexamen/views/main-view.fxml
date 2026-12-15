@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cesur.appexamen.controllers.MainController"
+            prefWidth="700.0" prefHeight="500.0">
+   <center>
+      <VBox alignment="CENTER" spacing="10.0">
+         <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+         </padding>
+         <TableView fx:id="tablaMascotas" prefHeight="250.0" maxWidth="560.0">
+            <tooltip>
+               <Tooltip text="Listado de mascotas de la clínica"/>
+            </tooltip>
+            <columns>
+               <TableColumn fx:id="columnaNombre" text="Nombre"/>
+               <TableColumn fx:id="columnaEspecie" text="Especie"/>
+               <TableColumn fx:id="columnaDueno" text="Dueño"/>
+            </columns>
+            <columnResizePolicy>
+               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+         </TableView>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER">
+         <padding>
+            <Insets top="8.0" bottom="8.0"/>
+         </padding>
+         <Text text="Jesús Pérez"/>
+      </HBox>
+   </bottom>
+</BorderPane>
