@@ -1,5 +1,6 @@
 package com.cesur.appexamen.controllers;
 
+import com.cesur.appexamen.common.AppContext;
 import com.cesur.appexamen.common.SceneNavigator;
 import com.cesur.appexamen.data.MascotaDAO;
 import com.cesur.appexamen.models.Mascota;
@@ -19,6 +20,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.MouseEvent;
 
 import java.net.URL;
 import java.util.List;
@@ -146,6 +148,23 @@ public class MainController implements Initializable {
     @FXML
     private void abrirAltaMascota(ActionEvent evento) {
         SceneNavigator.navegarA("altamascota-view.fxml", "Alta de mascota");
+    }
+
+    /**
+     * Al hacer doble clic en una mascota, la guarda como seleccionada y abre su ficha.
+     *
+     * @param evento evento generado al hacer clic en la tabla.
+     */
+    @FXML
+    private void abrirFichaMascota(MouseEvent evento) {
+        Boolean esDobleClic = evento.getClickCount() == 2;
+        if (esDobleClic) {
+            Optional.ofNullable(tablaMascotas.getSelectionModel().getSelectedItem())
+                    .ifPresent(mascota -> {
+                        AppContext.getInstancia().guardar(AppContext.MASCOTA_SELECCIONADA, mascota);
+                        SceneNavigator.navegarA("fichamascota-view.fxml", "Ficha de mascota");
+                    });
+        }
     }
 
     /**

@@ -85,8 +85,8 @@ Constante: `MOTIVOS = List.of("Vacunación", "Revisión", "Cirugía", "Otro")`.
 | MascotaDAO | calcularTotalFacturado | — | Double | Suma facturada por toda la clínica |
 | MascotaMemoriaDAO | cargarDatosEjemplo | — | void (privado) | Rellena la lista inicial con mascotas y visitas |
 | AppContext | getInstancia | — | AppContext | Singleton |
-| AppContext | guardarMascotaSeleccionada | Mascota mascota | void | Guarda la mascota para la ficha |
-| AppContext | obtenerMascotaSeleccionada | — | Optional\<Mascota\> | Recupera la mascota seleccionada |
+| AppContext | guardar | String clave, Object valor | void | Guarda un dato compartido (clave `MASCOTA_SELECCIONADA`) |
+| AppContext | obtener | String clave | Optional\<Object\> | Recupera un dato compartido |
 | SceneNavigator | inicializar | Stage escenario, MascotaDAO mascotaDAO | void | Guarda el Stage y las dependencias |
 | SceneNavigator | navegarA | String vista | void | Carga el FXML con `setControllerFactory` y cambia la Scene |
 
@@ -140,7 +140,7 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 
 `BorderPane`:
 - **center**: `SplitPane` dividido en dos:
-  - Izquierda "Datos": `etiquetaNombre`, `etiquetaEspecie`, `etiquetaDueno`, `etiquetaFacturado`.
+  - Izquierda "Datos": `etiquetaNombre`, `etiquetaEspecie`, `etiquetaFechaNacimiento`, `etiquetaDueno`, `etiquetaTelefono`, `etiquetaFacturado`.
   - Derecha "Historial visitas": `tablaVisitas` (`TableView<Visita>`) con `columnaFecha` (`TableColumn<Visita, Date>`, formateada con `setCellFactory`), `columnaMotivo` (`TableColumn<Visita, String>`), `columnaImporte` (`TableColumn<Visita, Double>`, formato €); debajo `etiquetaNumeroVisitas` y `etiquetaCosteTotal`.
 - **bottom**: `HBox` con `botonRegistrarVisita`, `botonVolver`; `etiquetaAutor`.
 
@@ -169,7 +169,8 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | 3 | `H3 Baja de mascota` |
 | 4 | `H4 Resumen` |
 | 5 | `H5 Alta de mascota` |
-| 6..N | Uno por historia de usuario |
+| 6 | `H6 Ficha de mascota` |
+| 7..N | Uno por historia de usuario |
 | — | `style: aplicar manual de estilo` (cuando se reciba) |
 | — | `docs: README` |
 

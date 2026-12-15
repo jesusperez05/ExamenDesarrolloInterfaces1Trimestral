@@ -11,6 +11,11 @@ import java.util.Optional;
 public class AppContext {
 
     /**
+     * Clave de la mascota seleccionada en el listado.
+     */
+    public static final String MASCOTA_SELECCIONADA = "mascotaSeleccionada";
+
+    /**
      * Instancia única del contexto.
      */
     private static final AppContext INSTANCIA = new AppContext();

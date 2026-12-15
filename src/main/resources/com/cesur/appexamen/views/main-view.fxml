@@ -38,9 +38,9 @@
                </tooltip>
             </Button>
          </HBox>
-         <TableView fx:id="tablaMascotas" prefHeight="250.0" maxWidth="560.0">
+         <TableView fx:id="tablaMascotas" prefHeight="250.0" maxWidth="560.0" onMouseClicked="#abrirFichaMascota">
             <tooltip>
-               <Tooltip text="Listado de mascotas de la clínica"/>
+               <Tooltip text="Doble clic en una mascota para abrir su ficha"/>
             </tooltip>
             <columns>
                <TableColumn fx:id="columnaNombre" text="Nombre"/>

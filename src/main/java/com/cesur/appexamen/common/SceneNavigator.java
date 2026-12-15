@@ -2,6 +2,7 @@ package com.cesur.appexamen.common;
 
 import com.cesur.appexamen.App;
 import com.cesur.appexamen.controllers.AltaMascotaController;
+import com.cesur.appexamen.controllers.FichaMascotaController;
 import com.cesur.appexamen.controllers.MainController;
 import com.cesur.appexamen.data.MascotaDAO;
 import javafx.fxml.FXMLLoader;
@@ -66,6 +67,7 @@ public class SceneNavigator {
         return switch (vista) {
             case "main-view.fxml" -> new MainController(mascotaDAO);
             case "altamascota-view.fxml" -> new AltaMascotaController(mascotaDAO);
+            case "fichamascota-view.fxml" -> new FichaMascotaController();
             default -> throw new IllegalArgumentException("Vista no soportada: " + vista);
         };
     }
