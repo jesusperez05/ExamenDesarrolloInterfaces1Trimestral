@@ -1,7 +1,6 @@
 package com.cesur.appexamen.models;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -14,7 +13,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Visita {
 
     /**
@@ -41,4 +39,17 @@ public class Visita {
      * Importe cobrado en euros.
      */
     private Double importe;
+
+    /**
+     * Crea una visita nueva sin identificador; el DAO se lo asigna al registrarla.
+     *
+     * @param fecha   fecha de la visita.
+     * @param motivo  motivo de la visita.
+     * @param importe importe en euros.
+     */
+    public Visita(Date fecha, String motivo, Double importe) {
+        this.fecha = fecha;
+        this.motivo = motivo;
+        this.importe = importe;
+    }
 }

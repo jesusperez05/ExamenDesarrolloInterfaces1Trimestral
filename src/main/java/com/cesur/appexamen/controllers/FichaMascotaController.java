@@ -367,11 +367,7 @@ public class FichaMascotaController implements Initializable {
      */
     private Visita crearVisita() {
         Date fecha = Date.from(selectorFechaVisita.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant());
-        return Visita.builder()
-                .fecha(fecha)
-                .motivo(comboMotivo.getValue())
-                .importe(Double.valueOf(leerTextoImporte()))
-                .build();
+        return new Visita(fecha, comboMotivo.getValue(), Double.valueOf(leerTextoImporte()));
     }
 
     /**

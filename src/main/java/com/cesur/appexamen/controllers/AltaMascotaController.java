@@ -137,13 +137,8 @@ public class AltaMascotaController implements Initializable {
     private Mascota crearMascota() {
         Date fechaNacimiento = Date.from(selectorFechaNacimiento.getValue()
                 .atStartOfDay(ZoneId.systemDefault()).toInstant());
-        return Mascota.builder()
-                .nombre(campoNombre.getText().trim())
-                .especie(comboEspecie.getValue())
-                .fechaNacimiento(fechaNacimiento)
-                .nombreDueno(campoDueno.getText().trim())
-                .telefonoDueno(Integer.valueOf(campoTelefono.getText().trim()))
-                .build();
+        return new Mascota(campoNombre.getText().trim(), comboEspecie.getValue(), fechaNacimiento,
+                campoDueno.getText().trim(), Integer.valueOf(campoTelefono.getText().trim()));
     }
 
     /**

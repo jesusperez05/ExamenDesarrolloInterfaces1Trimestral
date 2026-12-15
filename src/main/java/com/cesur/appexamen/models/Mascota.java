@@ -1,7 +1,6 @@
 package com.cesur.appexamen.models;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -15,7 +14,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Mascota {
 
     /**
@@ -56,8 +54,24 @@ public class Mascota {
     /**
      * Historial de visitas de la mascota.
      */
-    @Builder.Default
     private List<Visita> visitas = new ArrayList<>();
+
+    /**
+     * Crea una mascota nueva sin identificador ni visitas; el DAO le asigna el identificador al guardarla.
+     *
+     * @param nombre          nombre de la mascota.
+     * @param especie         especie de la mascota.
+     * @param fechaNacimiento fecha de nacimiento.
+     * @param nombreDueno     nombre del dueño.
+     * @param telefonoDueno   teléfono del dueño.
+     */
+    public Mascota(String nombre, String especie, Date fechaNacimiento, String nombreDueno, Integer telefonoDueno) {
+        this.nombre = nombre;
+        this.especie = especie;
+        this.fechaNacimiento = fechaNacimiento;
+        this.nombreDueno = nombreDueno;
+        this.telefonoDueno = telefonoDueno;
+    }
 
     /**
      * Añade una visita al historial de la mascota.
@@ -74,6 +88,10 @@ public class Mascota {
      * @return total facturado en euros.
      */
     public double calcularTotalFacturado() {
-        return visitas.stream().mapToDouble(Visita::getImporte).sum();
+        double total = 0;
+        for (Visita visita : visitas) {
+            total = total + visita.getImporte();
+        }
+        return total;
     }
 }

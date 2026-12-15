@@ -20,6 +20,16 @@ public class MascotaMemoriaDAO implements MascotaDAO {
     private final List<Mascota> mascotas = new ArrayList<>();
 
     /**
+     * Identificador que se asignará a la próxima mascota (el 1 al 5 son de los datos de ejemplo).
+     */
+    private Long siguienteIdMascota = 6L;
+
+    /**
+     * Identificador que se asignará a la próxima visita (el 1 al 6 son de los datos de ejemplo).
+     */
+    private Long siguienteIdVisita = 7L;
+
+    /**
      * Crea el DAO y carga las mascotas de ejemplo.
      */
     public MascotaMemoriaDAO() {
@@ -37,36 +47,25 @@ public class MascotaMemoriaDAO implements MascotaDAO {
     }
 
     /**
-     * Guarda una nueva mascota con el siguiente identificador libre.
+     * Guarda una nueva mascota asignándole el siguiente identificador.
      *
      * @param mascota mascota a guardar.
      */
     @Override
     public void insertar(Mascota mascota) {
-        mascota.setId(calcularSiguienteId());
+        mascota.setId(siguienteIdMascota);
+        siguienteIdMascota++;
         mascotas.add(mascota);
     }
 
     /**
-     * Calcula el identificador siguiente al mayor de los existentes.
-     *
-     * @return identificador para una nueva mascota.
-     */
-    private long calcularSiguienteId() {
-        return mascotas.stream()
-                .mapToLong(Mascota::getId)
-                .max()
-                .orElse(0L) + 1;
-    }
-
-    /**
-     * Elimina la mascota con el mismo identificador que la indicada.
+     * Elimina la mascota indicada.
      *
      * @param mascota mascota a eliminar.
      */
     @Override
     public void eliminar(Mascota mascota) {
-        mascotas.removeIf(guardada -> guardada.getId().equals(mascota.getId()));
+        mascotas.remove(mascota);
     }
 
     /**
@@ -78,11 +77,15 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      */
     @Override
     public List<Mascota> buscar(String texto, String especie) {
-        String textoBuscado = texto.toLowerCase();
-        return mascotas.stream()
-                .filter(mascota -> mascota.getNombre().toLowerCase().contains(textoBuscado))
-                .filter(mascota -> especie.isEmpty() || mascota.getEspecie().equals(especie))
-                .toList();
+        List<Mascota> encontradas = new ArrayList<>();
+        for (Mascota mascota : mascotas) {
+            boolean coincideNombre = mascota.getNombre().toLowerCase().contains(texto.toLowerCase());
+            boolean coincideEspecie = especie.isEmpty() || mascota.getEspecie().equals(especie);
+            if (coincideNombre && coincideEspecie) {
+                encontradas.add(mascota);
+            }
+        }
+        return encontradas;
     }
 
     /**
@@ -93,103 +96,76 @@ public class MascotaMemoriaDAO implements MascotaDAO {
      */
     @Override
     public long contarPorEspecie(String especie) {
-        return mascotas.stream()
-                .filter(mascota -> mascota.getEspecie().equals(especie))
-                .count();
+        long cantidad = 0;
+        for (Mascota mascota : mascotas) {
+            if (mascota.getEspecie().equals(especie)) {
+                cantidad++;
+            }
+        }
+        return cantidad;
     }
 
     /**
-     * Calcula el total facturado sumando las visitas de todas las mascotas.
+     * Calcula el total facturado sumando lo facturado por cada mascota.
      *
      * @return total facturado en euros.
      */
     @Override
     public double calcularTotalFacturado() {
-        return mascotas.stream()
-                .mapToDouble(Mascota::calcularTotalFacturado)
-                .sum();
+        double total = 0;
+        for (Mascota mascota : mascotas) {
+            total = total + mascota.calcularTotalFacturado();
+        }
+        return total;
     }
 
     /**
-     * Registra una nueva visita en el historial de la mascota con el siguiente identificador libre.
+     * Registra una nueva visita en el historial de la mascota asignándole el siguiente identificador.
      *
      * @param mascota mascota que recibe la visita.
      * @param visita  visita a registrar.
      */
     @Override
     public void registrarVisita(Mascota mascota, Visita visita) {
-        visita.setId(calcularSiguienteIdVisita());
+        visita.setId(siguienteIdVisita);
+        siguienteIdVisita++;
         mascota.agregarVisita(visita);
-    }
-
-    /**
-     * Calcula el identificador siguiente al mayor de todas las visitas existentes.
-     *
-     * @return identificador para una nueva visita.
-     */
-    private long calcularSiguienteIdVisita() {
-        return mascotas.stream()
-                .flatMap(mascota -> mascota.getVisitas().stream())
-                .mapToLong(Visita::getId)
-                .max()
-                .orElse(0L) + 1;
     }
 
     /**
      * Rellena la lista con las mascotas de ejemplo y sus visitas.
      */
     private void cargarDatosEjemplo() {
-        mascotas.add(Mascota.builder().id(1L).nombre("Toby").especie("Perro")
-                .fechaNacimiento(crearFecha(LocalDate.of(2019, 4, 12)))
-                .nombreDueno("Laura Gómez").telefonoDueno(611223344)
-                .visitas(new ArrayList<>(List.of(
-                        crearVisita(1L, LocalDate.of(2026, 3, 10), "Vacunación", 35.0),
-                        crearVisita(2L, LocalDate.of(2026, 10, 2), "Revisión", 25.0))))
-                .build());
-        mascotas.add(Mascota.builder().id(2L).nombre("Misi").especie("Gato")
-                .fechaNacimiento(crearFecha(LocalDate.of(2021, 9, 3)))
-                .nombreDueno("Carlos Ruiz").telefonoDueno(622334455)
-                .visitas(new ArrayList<>(List.of(
-                        crearVisita(3L, LocalDate.of(2026, 7, 21), "Cirugía", 180.0))))
-                .build());
-        mascotas.add(Mascota.builder().id(3L).nombre("Copo").especie("Conejo")
-                .fechaNacimiento(crearFecha(LocalDate.of(2022, 1, 20)))
-                .nombreDueno("Ana Martín").telefonoDueno(633445566)
-                .visitas(new ArrayList<>(List.of(
-                        crearVisita(4L, LocalDate.of(2026, 11, 5), "Revisión", 30.0))))
-                .build());
-        mascotas.add(Mascota.builder().id(4L).nombre("Kiwi").especie("Ave")
-                .fechaNacimiento(crearFecha(LocalDate.of(2020, 6, 15)))
-                .nombreDueno("Pedro Sánchez").telefonoDueno(644556677).build());
-        mascotas.add(Mascota.builder().id(5L).nombre("Luna").especie("Perro")
-                .fechaNacimiento(crearFecha(LocalDate.of(2018, 11, 30)))
-                .nombreDueno("Marta López").telefonoDueno(655667788)
-                .visitas(new ArrayList<>(List.of(
-                        crearVisita(5L, LocalDate.of(2026, 2, 14), "Vacunación", 40.0),
-                        crearVisita(6L, LocalDate.of(2026, 9, 18), "Revisión", 25.0))))
-                .build());
+        List<Visita> visitasToby = new ArrayList<>();
+        visitasToby.add(new Visita(1L, crearFecha(2026, 3, 10), "Vacunación", 35.0));
+        visitasToby.add(new Visita(2L, crearFecha(2026, 10, 2), "Revisión", 25.0));
+        mascotas.add(new Mascota(1L, "Toby", "Perro", crearFecha(2019, 4, 12), "Laura Gómez", 611223344, visitasToby));
+
+        List<Visita> visitasMisi = new ArrayList<>();
+        visitasMisi.add(new Visita(3L, crearFecha(2026, 7, 21), "Cirugía", 180.0));
+        mascotas.add(new Mascota(2L, "Misi", "Gato", crearFecha(2021, 9, 3), "Carlos Ruiz", 622334455, visitasMisi));
+
+        List<Visita> visitasCopo = new ArrayList<>();
+        visitasCopo.add(new Visita(4L, crearFecha(2026, 11, 5), "Revisión", 30.0));
+        mascotas.add(new Mascota(3L, "Copo", "Conejo", crearFecha(2022, 1, 20), "Ana Martín", 633445566, visitasCopo));
+
+        mascotas.add(new Mascota(4L, "Kiwi", "Ave", crearFecha(2020, 6, 15), "Pedro Sánchez", 644556677, new ArrayList<>()));
+
+        List<Visita> visitasLuna = new ArrayList<>();
+        visitasLuna.add(new Visita(5L, crearFecha(2026, 2, 14), "Vacunación", 40.0));
+        visitasLuna.add(new Visita(6L, crearFecha(2026, 9, 18), "Revisión", 25.0));
+        mascotas.add(new Mascota(5L, "Luna", "Perro", crearFecha(2018, 11, 30), "Marta López", 655667788, visitasLuna));
     }
 
     /**
-     * Crea una visita de ejemplo.
+     * Crea una fecha {@link Date} a partir del año, el mes y el día.
      *
-     * @param id      identificador de la visita.
-     * @param fecha   fecha de la visita.
-     * @param motivo  motivo de la visita.
-     * @param importe importe en euros.
-     * @return visita creada.
+     * @param anio año.
+     * @param mes  mes (1 a 12).
+     * @param dia  día del mes.
+     * @return fecha creada.
      */
-    private Visita crearVisita(long id, LocalDate fecha, String motivo, double importe) {
-        return Visita.builder().id(id).fecha(crearFecha(fecha)).motivo(motivo).importe(importe).build();
-    }
-
-    /**
-     * Convierte una fecha {@link LocalDate} en {@link Date}.
-     *
-     * @param fecha fecha a convertir.
-     * @return fecha convertida.
-     */
-    private Date crearFecha(LocalDate fecha) {
-        return Date.from(fecha.atStartOfDay(ZoneId.systemDefault()).toInstant());
+    private Date crearFecha(int anio, int mes, int dia) {
+        return Date.from(LocalDate.of(anio, mes, dia).atStartOfDay(ZoneId.systemDefault()).toInstant());
     }
 }
