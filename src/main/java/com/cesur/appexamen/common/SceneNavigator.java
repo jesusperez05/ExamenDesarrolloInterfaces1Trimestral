@@ -2,8 +2,7 @@ package com.cesur.appexamen.common;
 
 import com.cesur.appexamen.App;
 import com.cesur.appexamen.controllers.MainController;
-import com.cesur.appexamen.data.DAO;
-import com.cesur.appexamen.models.Mascota;
+import com.cesur.appexamen.data.MascotaDAO;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -23,7 +22,7 @@ public class SceneNavigator {
     /**
      * Acceso a datos de mascotas que se inyecta en los controladores.
      */
-    private static DAO<Mascota> mascotaDAO;
+    private static MascotaDAO mascotaDAO;
 
     /**
      * Registra el escenario principal y las dependencias de los controladores.
@@ -31,7 +30,7 @@ public class SceneNavigator {
      * @param escenarioPrincipal escenario principal de la aplicación.
      * @param daoMascotas        DAO de mascotas compartido por las vistas.
      */
-    public static void inicializar(Stage escenarioPrincipal, DAO<Mascota> daoMascotas) {
+    public static void inicializar(Stage escenarioPrincipal, MascotaDAO daoMascotas) {
         escenario = escenarioPrincipal;
         mascotaDAO = daoMascotas;
     }

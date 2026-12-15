@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * Acceso a las mascotas guardadas en memoria, con datos de ejemplo.
  */
-public class MascotaMemoriaDAO implements DAO<Mascota> {
+public class MascotaMemoriaDAO implements MascotaDAO {
 
     /**
      * Mascotas almacenadas en memoria.
@@ -33,6 +33,22 @@ public class MascotaMemoriaDAO implements DAO<Mascota> {
     @Override
     public List<Mascota> obtenerTodos() {
         return new ArrayList<>(mascotas);
+    }
+
+    /**
+     * Busca las mascotas cuyo nombre contiene el texto indicado y que son de la especie indicada.
+     *
+     * @param texto   parte del nombre a buscar, sin distinguir mayúsculas; vacío para no filtrar por nombre.
+     * @param especie especie a filtrar; vacía para no filtrar por especie.
+     * @return lista de mascotas que cumplen ambos criterios.
+     */
+    @Override
+    public List<Mascota> buscar(String texto, String especie) {
+        String textoBuscado = texto.toLowerCase();
+        return mascotas.stream()
+                .filter(mascota -> mascota.getNombre().toLowerCase().contains(textoBuscado))
+                .filter(mascota -> especie.isEmpty() || mascota.getEspecie().equals(especie))
+                .toList();
     }
 
     /**

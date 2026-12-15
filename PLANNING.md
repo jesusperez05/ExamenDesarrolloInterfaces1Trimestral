@@ -80,8 +80,7 @@ Constante: `MOTIVOS = List.of("Vacunación", "Revisión", "Cirugía", "Otro")`.
 | DAO\<T\> | obtenerTodos | — | List\<T\> | Lista completa |
 | DAO\<T\> | insertar | T elemento | void | Añade un elemento (asigna id) |
 | DAO\<T\> | eliminar | T elemento | void | Elimina un elemento |
-| MascotaDAO | buscarPorNombre | String texto | List\<Mascota\> | Mascotas cuyo nombre contiene el texto |
-| MascotaDAO | buscarPorEspecie | String especie | List\<Mascota\> | Mascotas de esa especie |
+| MascotaDAO | buscar | String texto, String especie | List\<Mascota\> | Mascotas cuyo nombre contiene el texto y de esa especie (vacío = sin filtro) |
 | MascotaMemoriaDAO | cargarDatosEjemplo | — | void (privado) | Rellena la lista inicial |
 | AppContext | getInstancia | — | AppContext | Singleton |
 | AppContext | guardarMascotaSeleccionada | Mascota mascota | void | Guarda la mascota para la ficha |
@@ -98,7 +97,7 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 `BorderPane`:
 - **top**: `MenuBar` con menú `_App` (`menuItemSalir`) y menú `_Editar` (`menuItemAnadir`, `menuItemEliminar`).
 - **center**: `VBox` con
-  - `HBox` alineado a la derecha: `campoBusqueda` (TextField), `botonFiltrar`, `botonBuscar`.
+  - `HBox` alineado a la derecha: etiqueta `_Buscar` + `campoBusqueda` (TextField, filtra al escribir), botón `_Filtrar`, botón `_Quitar filtro`.
   - `tablaMascotas`: `TableView<Mascota>` con `columnaNombre`, `columnaEspecie`, `columnaDueno` (`TableColumn<Mascota, String>`).
   - `HBox` centrado: `botonAnadir`, `botonEliminar`.
 - **bottom**: `etiquetaAutor` ("Jesús Pérez").
@@ -107,7 +106,9 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 |---|---|
 | initialize | Configura las columnas y carga la tabla |
 | filtrarPorEspecie(ActionEvent) | `ChoiceDialog<String>` "Elija especie" con Aceptar/Cancelar. Cancelar no hace nada |
-| buscarMascota(ActionEvent) | Filtra por nombre; si el campo está vacío muestra todas |
+| quitarFiltro(ActionEvent) | Quita el filtro de especie |
+| actualizarListado() | Privado: recarga la tabla con el texto de búsqueda y la especie filtrada (listener del campo) |
+| crearDialogoEspecie() | Privado: construye el `ChoiceDialog<String>` |
 | abrirAltaMascota(ActionEvent) | Navega a altamascota-view |
 | eliminarMascota(ActionEvent) | `Alert` ERROR "¿Estás seguro de eliminar esta mascota?" con botones Sí/No |
 | abrirFichaMascota(MouseEvent) | Doble clic en la fila → guarda la mascota en AppContext y navega a fichamascota-view |
@@ -156,7 +157,8 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 |---|---|
 | 0 | `config: estructura base del proyecto (Java 27, Lombok, App, SceneNavigator, AppContext)` |
 | 1 | `H1 Listado de mascotas` |
-| 2..N | Uno por historia de usuario |
+| 2 | `H2 Búsqueda` |
+| 3..N | Uno por historia de usuario |
 | — | `style: aplicar manual de estilo` (cuando se reciba) |
 | — | `docs: README` |
 

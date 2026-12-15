@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
@@ -17,6 +20,24 @@
          <padding>
             <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
          </padding>
+         <HBox alignment="CENTER_RIGHT" spacing="10.0" maxWidth="560.0">
+            <Label text="_Buscar" mnemonicParsing="true" labelFor="$campoBusqueda"/>
+            <TextField fx:id="campoBusqueda" promptText="Nombre de la mascota">
+               <tooltip>
+                  <Tooltip text="Escriba parte del nombre para buscar la mascota"/>
+               </tooltip>
+            </TextField>
+            <Button text="_Filtrar" mnemonicParsing="true" onAction="#filtrarPorEspecie">
+               <tooltip>
+                  <Tooltip text="Filtrar el listado por especie"/>
+               </tooltip>
+            </Button>
+            <Button text="_Quitar filtro" mnemonicParsing="true" onAction="#quitarFiltro">
+               <tooltip>
+                  <Tooltip text="Mostrar todas las especies"/>
+               </tooltip>
+            </Button>
+         </HBox>
          <TableView fx:id="tablaMascotas" prefHeight="250.0" maxWidth="560.0">
             <tooltip>
                <Tooltip text="Listado de mascotas de la clínica"/>

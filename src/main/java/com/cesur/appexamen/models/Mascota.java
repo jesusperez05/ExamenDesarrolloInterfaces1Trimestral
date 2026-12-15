@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * Mascota atendida en la clínica veterinaria.
@@ -15,6 +16,11 @@ import java.util.Date;
 @AllArgsConstructor
 @Builder
 public class Mascota {
+
+    /**
+     * Especies que puede tener una mascota.
+     */
+    public static final List<String> ESPECIES = List.of("Perro", "Gato", "Conejo", "Ave", "Otro");
 
     /**
      * Identificador de la mascota.
