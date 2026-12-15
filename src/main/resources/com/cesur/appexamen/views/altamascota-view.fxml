@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cesur.appexamen.controllers.AltaMascotaController"
+            prefWidth="700.0" prefHeight="500.0">
+   <center>
+      <VBox alignment="CENTER" spacing="20.0">
+         <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+         </padding>
+         <Label text="Introduzca los datos">
+            <font>
+               <Font name="System Bold" size="20.0"/>
+            </font>
+         </Label>
+         <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
+            <TextField fx:id="campoNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250.0">
+               <tooltip>
+                  <Tooltip text="Nombre de la mascota (obligatorio)"/>
+               </tooltip>
+            </TextField>
+            <ComboBox fx:id="comboEspecie" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250.0">
+               <tooltip>
+                  <Tooltip text="Especie de la mascota (obligatorio)"/>
+               </tooltip>
+            </ComboBox>
+            <DatePicker fx:id="selectorFechaNacimiento" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250.0">
+               <tooltip>
+                  <Tooltip text="Fecha de nacimiento de la mascota"/>
+               </tooltip>
+            </DatePicker>
+            <TextField fx:id="campoDueno" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250.0">
+               <tooltip>
+                  <Tooltip text="Nombre del dueño (obligatorio)"/>
+               </tooltip>
+            </TextField>
+            <TextField fx:id="campoTelefono" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="250.0">
+               <tooltip>
+                  <Tooltip text="Teléfono del dueño, sólo números"/>
+               </tooltip>
+            </TextField>
+            <Label text="_Nombre" mnemonicParsing="true" labelFor="$campoNombre" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label text="_Especie" mnemonicParsing="true" labelFor="$comboEspecie" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Label text="_Fecha de nacimiento" mnemonicParsing="true" labelFor="$selectorFechaNacimiento" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label text="_Dueño" mnemonicParsing="true" labelFor="$campoDueno" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <Label text="_Teléfono" mnemonicParsing="true" labelFor="$campoTelefono" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+         </GridPane>
+         <HBox alignment="CENTER" spacing="10.0">
+            <Button text="_Aceptar" mnemonicParsing="true" defaultButton="true" onAction="#guardarMascota">
+               <tooltip>
+                  <Tooltip text="Guardar la mascota y volver al listado"/>
+               </tooltip>
+            </Button>
+            <Button text="_Cancelar" mnemonicParsing="true" cancelButton="true" onAction="#cancelarAlta">
+               <tooltip>
+                  <Tooltip text="Volver al listado sin guardar"/>
+               </tooltip>
+            </Button>
+         </HBox>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER">
+         <padding>
+            <Insets top="8.0" bottom="8.0"/>
+         </padding>
+         <Text text="Jesús Pérez"/>
+      </HBox>
+   </bottom>
+</BorderPane>

@@ -17,6 +17,13 @@ public interface DAO<T> {
     List<T> obtenerTodos();
 
     /**
+     * Guarda una nueva entidad asignándole un identificador.
+     *
+     * @param elemento entidad a guardar.
+     */
+    void insertar(T elemento);
+
+    /**
      * Elimina la entidad indicada.
      *
      * @param elemento entidad a eliminar.

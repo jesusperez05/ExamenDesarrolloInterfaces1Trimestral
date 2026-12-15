@@ -1,5 +1,6 @@
 package com.cesur.appexamen.controllers;
 
+import com.cesur.appexamen.common.SceneNavigator;
 import com.cesur.appexamen.data.MascotaDAO;
 import com.cesur.appexamen.models.Mascota;
 import javafx.beans.property.SimpleStringProperty;
@@ -135,6 +136,16 @@ public class MainController implements Initializable {
     private void quitarFiltro(ActionEvent evento) {
         especieFiltrada = "";
         actualizarListado();
+    }
+
+    /**
+     * Abre la vista de alta de mascota.
+     *
+     * @param evento evento generado al pulsar el botón Añadir.
+     */
+    @FXML
+    private void abrirAltaMascota(ActionEvent evento) {
+        SceneNavigator.navegarA("altamascota-view.fxml", "Alta de mascota");
     }
 
     /**

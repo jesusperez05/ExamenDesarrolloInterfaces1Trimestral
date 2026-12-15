@@ -37,6 +37,29 @@ public class MascotaMemoriaDAO implements MascotaDAO {
     }
 
     /**
+     * Guarda una nueva mascota con el siguiente identificador libre.
+     *
+     * @param mascota mascota a guardar.
+     */
+    @Override
+    public void insertar(Mascota mascota) {
+        mascota.setId(calcularSiguienteId());
+        mascotas.add(mascota);
+    }
+
+    /**
+     * Calcula el identificador siguiente al mayor de los existentes.
+     *
+     * @return identificador para una nueva mascota.
+     */
+    private Long calcularSiguienteId() {
+        return mascotas.stream()
+                .mapToLong(Mascota::getId)
+                .max()
+                .orElse(0L) + 1;
+    }
+
+    /**
      * Elimina la mascota con el mismo identificador que la indicada.
      *
      * @param mascota mascota a eliminar.

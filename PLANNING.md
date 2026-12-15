@@ -101,7 +101,7 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 - **center**: `VBox` con
   - `HBox` alineado a la derecha: etiqueta `_Buscar` + `campoBusqueda` (TextField, filtra al escribir), botón `_Filtrar`, botón `_Quitar filtro`.
   - `tablaMascotas`: `TableView<Mascota>` con `columnaNombre`, `columnaEspecie`, `columnaDueno` (`TableColumn<Mascota, String>`).
-  - `HBox` centrado: botón `_Añadir` (pendiente), botón `_Eliminar`.
+  - `HBox` centrado: botón `_Añadir`, botón `_Eliminar`.
   - `VBox` centrado con `etiquetaResumenEspecies` y `etiquetaTotalFacturado` (resumen, H4).
 - **bottom**: `etiquetaAutor` ("Jesús Pérez").
 
@@ -131,7 +131,9 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | guardarMascota(ActionEvent) | Valida, inserta y vuelve a main-view |
 | cancelarAlta(ActionEvent) | Vuelve a main-view sin guardar |
 | hayCamposVacios() | Privado: valida campos obligatorios |
-| esTelefonoValido() | Privado: comprueba que el teléfono es numérico |
+| esTelefonoValido() | Privado: comprueba que el teléfono sólo tiene números (máx. 9); si no, Alert al aceptar |
+| mostrarAviso(String) | Privado: Alert WARNING con el mensaje |
+| volverAlListado() | Privado: navega a main-view |
 | crearMascota() | Privado: construye la Mascota con el builder (LocalDate → Date con `ZoneId.systemDefault()`) |
 
 ### fichamascota-view.fxml → `FichaMascotaController()`
@@ -166,7 +168,8 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | 2 | `H2 Búsqueda` |
 | 3 | `H3 Baja de mascota` |
 | 4 | `H4 Resumen` |
-| 5..N | Uno por historia de usuario |
+| 5 | `H5 Alta de mascota` |
+| 6..N | Uno por historia de usuario |
 | — | `style: aplicar manual de estilo` (cuando se reciba) |
 | — | `docs: README` |
 
@@ -176,3 +179,4 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 - Fechas: `Date` en los modelos (como el enunciado), con conversión `LocalDate` ↔ `Date` mediante `ZoneId.systemDefault()` en los `DatePicker`.
 - H1: `DAO<T>` solo tiene `obtenerTodos()`; el resto de métodos se añaden en su historia. `MainController` recibe `DAO<Mascota>` hasta que haga falta `MascotaDAO`.
 - Se ajustarán con las historias: `ultimaVisita`, Facturado/Coste Total, contenido de los menús, Buscar y Motivo.
+- H5: todos los campos del alta son obligatorios (evita nulos); el teléfono se valida al pulsar Aceptar.
