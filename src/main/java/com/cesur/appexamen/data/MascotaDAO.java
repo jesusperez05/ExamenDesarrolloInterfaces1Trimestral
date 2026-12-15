@@ -1,6 +1,7 @@
 package com.cesur.appexamen.data;
 
 import com.cesur.appexamen.models.Mascota;
+import com.cesur.appexamen.models.Visita;
 
 import java.util.List;
 
@@ -32,4 +33,12 @@ public interface MascotaDAO extends DAO<Mascota> {
      * @return total facturado en euros.
      */
     Double calcularTotalFacturado();
+
+    /**
+     * Registra una nueva visita en el historial de la mascota, asignándole un identificador.
+     *
+     * @param mascota mascota que recibe la visita.
+     * @param visita  visita a registrar.
+     */
+    void registrarVisita(Mascota mascota, Visita visita);
 }

@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * Visita de una mascota a la clínica veterinaria.
@@ -15,6 +16,11 @@ import java.util.Date;
 @AllArgsConstructor
 @Builder
 public class Visita {
+
+    /**
+     * Motivos posibles de una visita.
+     */
+    public static final List<String> MOTIVOS = List.of("Vacunación", "Revisión", "Cirugía", "Otro");
 
     /**
      * Identificador de la visita.

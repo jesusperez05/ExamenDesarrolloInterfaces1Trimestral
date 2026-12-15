@@ -111,6 +111,31 @@ public class MascotaMemoriaDAO implements MascotaDAO {
     }
 
     /**
+     * Registra una nueva visita en el historial de la mascota con el siguiente identificador libre.
+     *
+     * @param mascota mascota que recibe la visita.
+     * @param visita  visita a registrar.
+     */
+    @Override
+    public void registrarVisita(Mascota mascota, Visita visita) {
+        visita.setId(calcularSiguienteIdVisita());
+        mascota.agregarVisita(visita);
+    }
+
+    /**
+     * Calcula el identificador siguiente al mayor de todas las visitas existentes.
+     *
+     * @return identificador para una nueva visita.
+     */
+    private Long calcularSiguienteIdVisita() {
+        return mascotas.stream()
+                .flatMap(mascota -> mascota.getVisitas().stream())
+                .mapToLong(Visita::getId)
+                .max()
+                .orElse(0L) + 1;
+    }
+
+    /**
      * Rellena la lista con las mascotas de ejemplo y sus visitas.
      */
     private void cargarDatosEjemplo() {

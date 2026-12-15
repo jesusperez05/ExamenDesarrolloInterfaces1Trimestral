@@ -60,6 +60,15 @@ public class Mascota {
     private List<Visita> visitas = new ArrayList<>();
 
     /**
+     * Añade una visita al historial de la mascota.
+     *
+     * @param visita visita a añadir.
+     */
+    public void agregarVisita(Visita visita) {
+        visitas.add(visita);
+    }
+
+    /**
      * Calcula el total facturado sumando los importes de sus visitas.
      *
      * @return total facturado en euros.

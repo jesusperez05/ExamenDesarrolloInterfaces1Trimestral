@@ -67,7 +67,7 @@ public class SceneNavigator {
         return switch (vista) {
             case "main-view.fxml" -> new MainController(mascotaDAO);
             case "altamascota-view.fxml" -> new AltaMascotaController(mascotaDAO);
-            case "fichamascota-view.fxml" -> new FichaMascotaController();
+            case "fichamascota-view.fxml" -> new FichaMascotaController(mascotaDAO);
             default -> throw new IllegalArgumentException("Vista no soportada: " + vista);
         };
     }

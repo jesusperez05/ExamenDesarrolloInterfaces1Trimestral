@@ -75,7 +75,7 @@ Constante: `MOTIVOS = List.of("Vacunación", "Revisión", "Cirugía", "Otro")`.
 |---|---|---|---|---|
 | Mascota | agregarVisita | Visita visita | void | Añade una visita al historial |
 | Mascota | calcularTotalFacturado | — | Double | Suma de importes de sus visitas |
-| Mascota | contarVisitas | — | Integer | Número de visitas |
+
 | Mascota | obtenerUltimaVisita | — | Optional\<Date\> | Fecha de la visita más reciente |
 | DAO\<T\> | obtenerTodos | — | List\<T\> | Lista completa |
 | DAO\<T\> | insertar | T elemento | void | Añade un elemento (asigna id) |
@@ -83,6 +83,7 @@ Constante: `MOTIVOS = List.of("Vacunación", "Revisión", "Cirugía", "Otro")`.
 | MascotaDAO | buscar | String texto, String especie | List\<Mascota\> | Mascotas cuyo nombre contiene el texto y de esa especie (vacío = sin filtro) |
 | MascotaDAO | contarPorEspecie | String especie | Long | Nº de mascotas de esa especie |
 | MascotaDAO | calcularTotalFacturado | — | Double | Suma facturada por toda la clínica |
+| MascotaDAO | registrarVisita | Mascota mascota, Visita visita | void | Asigna id a la visita y la añade al historial |
 | MascotaMemoriaDAO | cargarDatosEjemplo | — | void (privado) | Rellena la lista inicial con mascotas y visitas |
 | AppContext | getInstancia | — | AppContext | Singleton |
 | AppContext | guardar | String clave, Object valor | void | Guarda un dato compartido (clave `MASCOTA_SELECCIONADA`) |
@@ -136,7 +137,7 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | volverAlListado() | Privado: navega a main-view |
 | crearMascota() | Privado: construye la Mascota con el builder (LocalDate → Date con `ZoneId.systemDefault()`) |
 
-### fichamascota-view.fxml → `FichaMascotaController()`
+### fichamascota-view.fxml → `FichaMascotaController(MascotaDAO mascotaDAO)`
 
 `BorderPane`:
 - **center**: `SplitPane` dividido en dos:
@@ -150,7 +151,9 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | registrarVisita(ActionEvent) | `Dialog<Visita>` "Añadir visita" (Fecha, Motivo, Importe €) con Aceptar/Cancelar; añade la visita y actualiza |
 | volverAlListado(ActionEvent) | Vuelve a main-view |
 | mostrarDatosMascota(Mascota) | Privado: rellena etiquetas y tabla |
-| crearDialogoVisita() | Privado: construye el `Dialog<Visita>` |
+| crearDialogoVisita(ButtonType) | Privado: construye el `Dialog<ButtonType>` "Añadir visita"; Aceptar no cierra si los datos no son válidos |
+| validarVisita() | Privado: campos obligatorios e importe numérico (admite coma), avisa con Alert |
+| crearVisita() | Privado: construye la Visita (LocalDate → Date) |
 | actualizarResumen(Mascota) | Privado: refresca nº visitas, facturado y coste total |
 
 ## Navegación
@@ -170,7 +173,8 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 | 4 | `H4 Resumen` |
 | 5 | `H5 Alta de mascota` |
 | 6 | `H6 Ficha de mascota` |
-| 7..N | Uno por historia de usuario |
+| 7 | `H7 Registrar visita` |
+| 8..N | Uno por historia de usuario |
 | — | `style: aplicar manual de estilo` (cuando se reciba) |
 | — | `docs: README` |
 
@@ -181,3 +185,4 @@ Todos los controles llevan mnemónico (`_Texto`) y `Tooltip`. Layouts relativos;
 - H1: `DAO<T>` solo tiene `obtenerTodos()`; el resto de métodos se añaden en su historia. `MainController` recibe `DAO<Mascota>` hasta que haga falta `MascotaDAO`.
 - Se ajustarán con las historias: `ultimaVisita`, Facturado/Coste Total, contenido de los menús, Buscar y Motivo.
 - H5: todos los campos del alta son obligatorios (evita nulos); el teléfono se valida al pulsar Aceptar.
+- H7: Motivo es un ComboBox con la constante `Visita.MOTIVOS`; el diálogo se construye en código (no es una vista FXML).
